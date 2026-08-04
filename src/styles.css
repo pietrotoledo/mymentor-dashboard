@@ -99,7 +99,22 @@
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: 0 1px 2px oklch(0.24 0.03 260 / 0.05), 0 10px 30px -18px oklch(0.24 0.03 260 / 0.35);
   --gradient-deep: linear-gradient(135deg, oklch(0.33 0.07 215) 0%, oklch(0.44 0.09 200) 100%);
+
+  /* Agenda: cores por plano e status */
+  --plan-essencial: oklch(0.66 0.15 190);
+  --plan-essencial-soft: oklch(0.94 0.05 190);
+  --plan-avancado: oklch(0.62 0.19 285);
+  --plan-avancado-soft: oklch(0.94 0.05 285);
+  --plan-premium: oklch(0.72 0.17 55);
+  --plan-premium-soft: oklch(0.95 0.06 70);
+  --status-agendada: oklch(0.6 0.16 250);
+  --status-realizada: oklch(0.62 0.15 155);
+  --status-realizada-soft: oklch(0.94 0.06 155);
+  --status-cancelada: oklch(0.62 0.18 22);
+  --status-cancelada-soft: oklch(0.95 0.05 22);
+  --today: oklch(0.75 0.17 95);
 }
+
 
 
 .dark {
