@@ -22,6 +22,7 @@ export interface Cliente {
   status: StatusCliente;
   inicio: string; // ISO date
   sessoesContratadas: number;
+  fase?: number; // fase atual do método Crescimento de Verdade (1-5)
 }
 
 export interface Sessao {

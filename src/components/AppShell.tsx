@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarDays, LayoutDashboard, Users, BarChart3 } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Users, BarChart3, Route as RouteIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 const nav = [
   { to: "/", label: "Painel", icon: LayoutDashboard },
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
   { to: "/clientes", label: "Clientes", icon: Users },
+  { to: "/metodo", label: "Método", icon: RouteIcon },
   { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
 ] as const;
 
