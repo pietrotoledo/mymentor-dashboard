@@ -128,7 +128,7 @@ function gerarSessoes(): Sessao[] {
   CLIENTES_SEED.forEach((c, ci) => {
     const total = c.status === "concluido" ? 10 : 4 + (ci % 5);
     for (let i = 0; i < total; i++) {
-      const offset = -(6 + i * 8 + (ci % 4) * 2);
+      const offset = -(2 + i * 6 + (ci % 4) * 2);
       out.push({
         id: `h${n++}`,
         clienteId: c.id,
