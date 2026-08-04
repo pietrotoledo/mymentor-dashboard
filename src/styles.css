@@ -167,6 +167,18 @@
   --font-display: var(--font-display);
   --font-sans: var(--font-body);
   --shadow-soft: var(--shadow-soft);
+  --color-plan-essencial: var(--plan-essencial);
+  --color-plan-essencial-soft: var(--plan-essencial-soft);
+  --color-plan-avancado: var(--plan-avancado);
+  --color-plan-avancado-soft: var(--plan-avancado-soft);
+  --color-plan-premium: var(--plan-premium);
+  --color-plan-premium-soft: var(--plan-premium-soft);
+  --color-status-agendada: var(--status-agendada);
+  --color-status-realizada: var(--status-realizada);
+  --color-status-realizada-soft: var(--status-realizada-soft);
+  --color-status-cancelada: var(--status-cancelada);
+  --color-status-cancelada-soft: var(--status-cancelada-soft);
+  --color-today: var(--today);
 }
 
 @layer base {
