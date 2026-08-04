@@ -54,7 +54,7 @@ function Painel() {
 
   return (
     <AppShell
-      title="Bom te ver por aqui 👋"
+      title="Bom te ver por aqui"
       subtitle="Seu centro de comando: acompanhe as sessões do dia, o andamento dos clientes e a saúde financeira da mentoria."
       action={
         <Button asChild variant="secondary" className="rounded-full">
