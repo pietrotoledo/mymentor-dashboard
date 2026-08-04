@@ -136,7 +136,7 @@ function gerarSessoes(): Sessao[] {
         duracao: i % 3 === 0 ? 45 : 60,
         tema: temas[(ci + i) % temas.length]!,
         status: (ci + i) % 9 === 0 ? "cancelada" : "realizada",
-        notas: i % 3 === 0 ? "Metas revisadas e próximos passos definidos." : undefined,
+        ...(i % 3 === 0 ? { notas: "Metas revisadas e próximos passos definidos." } : {}),
       });
     }
   });
