@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { moeda, useMentoria, type Plano, type StatusCliente } from "@/lib/mentoria-store";
+import { FASES } from "@/lib/metodo";
 
 export const Route = createFileRoute("/clientes")({
   head: () => ({
@@ -212,18 +213,33 @@ function ClientesPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2">
+                <div className="mt-4 flex flex-wrap items-center gap-2">
                   <Select
                     value={c.status}
                     onValueChange={(v) => updateCliente(c.id, { status: v as StatusCliente })}
                   >
-                    <SelectTrigger className="h-8 w-[140px] text-xs">
+                    <SelectTrigger className="h-8 w-[130px] text-xs">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="ativo">Ativo</SelectItem>
                       <SelectItem value="pausado">Pausado</SelectItem>
                       <SelectItem value="concluido">Concluído</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Select
+                    value={String(c.fase ?? 1)}
+                    onValueChange={(v) => updateCliente(c.id, { fase: Number(v) })}
+                  >
+                    <SelectTrigger className="h-8 w-[190px] text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {FASES.map((f) => (
+                        <SelectItem key={f.numero} value={String(f.numero)}>
+                          Fase {f.numero} · {f.titulo}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                   <Button
