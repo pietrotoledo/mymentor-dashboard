@@ -19,7 +19,7 @@ import {
 } from "@/lib/metodo";
 import { useMentoria } from "@/lib/mentoria-store";
 
-export const Route = createFileRoute("/metodo")({
+export const Route = createFileRoute("/_authenticated/metodo")({
   head: () => ({
     meta: [
       { title: "Método Crescimento de Verdade — Mentoria OS" },

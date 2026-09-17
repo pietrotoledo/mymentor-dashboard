@@ -27,7 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { moeda, useMentoria, type Plano, type StatusCliente } from "@/lib/mentoria-store";
 import { FASES } from "@/lib/metodo";
 
-export const Route = createFileRoute("/clientes")({
+export const Route = createFileRoute("/_authenticated/clientes")({
   head: () => ({
     meta: [
       { title: "Clientes — Mentoria OS" },
