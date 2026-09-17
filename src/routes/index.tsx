@@ -33,7 +33,7 @@ const NAV = [
   { href: "#contato", label: "Contato" },
 ];
 
-const CONTATO_EMAIL = "contato@crescimentodeverdade.com.br";
+const CONTATO_EMAIL = "toledofb@hotmail.com";
 
 const PARA_QUEM = [
   {
