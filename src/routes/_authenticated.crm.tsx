@@ -26,7 +26,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ETAPAS, moeda, useMentoria, type EtapaLead } from "@/lib/mentoria-store";
 
-export const Route = createFileRoute("/crm")({
+export const Route = createFileRoute("/_authenticated/crm")({
   head: () => ({
     meta: [
       { title: "CRM — Funil de mentorados | Mentoria OS" },

@@ -39,7 +39,7 @@ import {
   type StatusSessao,
 } from "@/lib/mentoria-store";
 
-export const Route = createFileRoute("/agenda")({
+export const Route = createFileRoute("/_authenticated/agenda")({
   head: () => ({
     meta: [
       { title: "Agenda visual de sessões — Mentoria OS" },
