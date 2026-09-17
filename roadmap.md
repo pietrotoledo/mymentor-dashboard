@@ -10,3 +10,5 @@
 ## Pendente
 - [ ] Migrar os dados (hoje salvos apenas no navegador) para o banco — precisa confirmar antes: os registros de hoje são simulações de demonstração ou dados reais que não podem ser perdidos?
 - [ ] Substituir os textos provisórios da landing pelo conteúdo real: biografia e os números "20+/5/100%". O e-mail de contato já foi confirmado.
+
+- [ ] Adicionar ferramenta DISC ao sistema usando o prompt fornecido pelo usuário.
