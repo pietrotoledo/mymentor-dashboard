@@ -140,7 +140,7 @@ function Painel() {
       subtitle="Visão executiva da mentoria: receita, funil comercial, agenda e evolução dos mentorados no método."
       action={
         <Button asChild variant="secondary" className="rounded-full">
-          <Link to="/_authenticated/crm">Abrir CRM</Link>
+          <Link to="/crm">Abrir CRM</Link>
         </Button>
       }
     >
@@ -268,7 +268,7 @@ function Painel() {
         <section className="lg:col-span-3">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold">Próximas sessões</h2>
-            <Link to="/_authenticated/agenda" className="text-sm text-primary hover:underline">
+            <Link to="/agenda" className="text-sm text-primary hover:underline">
               Gerenciar
             </Link>
           </div>
@@ -299,7 +299,7 @@ function Painel() {
         <section className="lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold">Clientes ativos</h2>
-            <Link to="/_authenticated/clientes" className="text-sm text-primary hover:underline">
+            <Link to="/clientes" className="text-sm text-primary hover:underline">
               Todos
             </Link>
           </div>
@@ -326,7 +326,7 @@ function Painel() {
             </CardContent>
           </Card>
           <Button asChild variant="outline" className="mt-3 w-full rounded-full">
-            <Link to="/_authenticated/relatorios">
+            <Link to="/relatorios">
               Ver relatórios <ArrowUpRight className="ml-1 h-4 w-4" />
             </Link>
           </Button>

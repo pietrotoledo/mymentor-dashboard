@@ -75,7 +75,7 @@ export function AuthPanel() {
           Seus clientes, sua agenda e seus relatórios estão esperando.
         </p>
         <Link
-          to="/_authenticated/painel"
+          to="/painel"
           className="mt-5 flex w-full items-center justify-center gap-2 bg-brand-wine px-4 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-brand-wine-strong"
         >
           Acessar o sistema <ArrowRight className="h-4 w-4" />

@@ -291,7 +291,7 @@ function Landing() {
                 Falar com Bruno
               </a>
               <Link
-                to="/_authenticated/painel"
+                to="/painel"
                 className="border border-white/40 px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.1em] text-white transition hover:border-white hover:bg-white/10"
               >
                 Entrar no sistema
