@@ -12,12 +12,12 @@ import type { ReactNode } from "react";
 import { sair, useAuthSession } from "@/lib/auth";
 
 const nav = [
-  { to: "/_authenticated/painel", label: "Painel", icon: LayoutDashboard },
-  { to: "/_authenticated/crm", label: "CRM", icon: KanbanSquare },
-  { to: "/_authenticated/agenda", label: "Agenda", icon: CalendarDays },
-  { to: "/_authenticated/clientes", label: "Clientes", icon: Users },
-  { to: "/_authenticated/metodo", label: "Método", icon: RouteIcon },
-  { to: "/_authenticated/relatorios", label: "Relatórios", icon: BarChart3 },
+  { to: "/painel", label: "Painel", icon: LayoutDashboard },
+  { to: "/crm", label: "CRM", icon: KanbanSquare },
+  { to: "/agenda", label: "Agenda", icon: CalendarDays },
+  { to: "/clientes", label: "Clientes", icon: Users },
+  { to: "/metodo", label: "Método", icon: RouteIcon },
+  { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
 ] as const;
 
 export function AppShell({
