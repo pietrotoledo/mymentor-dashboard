@@ -6,16 +6,18 @@ import {
   BarChart3,
   Route as RouteIcon,
   KanbanSquare,
+  LogOut,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { sair, useAuthSession } from "@/lib/auth";
 
 const nav = [
-  { to: "/", label: "Painel", icon: LayoutDashboard },
-  { to: "/crm", label: "CRM", icon: KanbanSquare },
-  { to: "/agenda", label: "Agenda", icon: CalendarDays },
-  { to: "/clientes", label: "Clientes", icon: Users },
-  { to: "/metodo", label: "Método", icon: RouteIcon },
-  { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
+  { to: "/_authenticated/painel", label: "Painel", icon: LayoutDashboard },
+  { to: "/_authenticated/crm", label: "CRM", icon: KanbanSquare },
+  { to: "/_authenticated/agenda", label: "Agenda", icon: CalendarDays },
+  { to: "/_authenticated/clientes", label: "Clientes", icon: Users },
+  { to: "/_authenticated/metodo", label: "Método", icon: RouteIcon },
+  { to: "/_authenticated/relatorios", label: "Relatórios", icon: BarChart3 },
 ] as const;
 
 export function AppShell({
@@ -29,11 +31,18 @@ export function AppShell({
   action?: ReactNode;
   children: ReactNode;
 }) {
+  const { session } = useAuthSession();
+
+  async function aoSair() {
+    await sair();
+    window.location.href = "/";
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <header className="surface-deep">
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2">
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-display text-sm font-bold text-accent-foreground">
                 M
@@ -47,13 +56,26 @@ export function AppShell({
                 <Link
                   key={item.to}
                   to={item.to}
-                  activeOptions={{ exact: item.to === "/" }}
                   className="rounded-full px-3 py-1.5 text-sm opacity-70 transition hover:opacity-100 data-[status=active]:bg-white/15 data-[status=active]:opacity-100"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
+            <div className="flex items-center gap-3">
+              {session?.user.email && (
+                <span className="hidden max-w-[180px] truncate text-xs opacity-70 lg:inline">
+                  {session.user.email}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={aoSair}
+                className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1.5 text-xs font-semibold opacity-85 transition hover:bg-white/10 hover:opacity-100"
+              >
+                <LogOut className="h-3.5 w-3.5" /> Sair
+              </button>
+            </div>
           </div>
 
           <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
@@ -74,7 +96,6 @@ export function AppShell({
             <Link
               key={item.to}
               to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
               className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] text-muted-foreground transition data-[status=active]:text-primary"
             >
               <item.icon className="h-5 w-5" />
