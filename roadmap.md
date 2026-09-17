@@ -5,8 +5,8 @@
 - [x] Lado direito do hero: painel de acesso real (e-mail + senha, "Esqueci minha senha", "Criar conta", Google e Lovable).
 - [x] Login de verdade ativado no Lovable Cloud (e-mail/senha + Google + Lovable).
 - [x] Telas do sistema protegidas atrás de login: painel, CRM, agenda, clientes, método e relatórios; sair volta para a landing.
+- [x] "Esqueci minha senha" com a tela `/reset-password` para escolher a senha nova.
 
 ## Pendente
 - [ ] Migrar os dados (hoje salvos apenas no navegador) para o banco — precisa confirmar antes: os registros de hoje são simulações de demonstração ou dados reais que não podem ser perdidos?
 - [ ] Substituir os textos provisórios da landing pelo conteúdo real: e-mail de contato, biografia e as números "20+/5/100%".
-- [ ] Página de recuperação de senha (`/reset-password`) para o fluxo "Esqueci minha senha" funcionar de ponta a ponta.
