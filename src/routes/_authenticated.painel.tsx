@@ -29,7 +29,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ETAPAS, moeda, useMentoria } from "@/lib/mentoria-store";
 import { FASES } from "@/lib/metodo";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
       { title: "Painel visual — Mentoria OS" },
