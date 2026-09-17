@@ -8,6 +8,7 @@ import {
   entrar,
   entrarComGoogle,
   entrarComLovable,
+  recuperarSenha,
   sair,
   useAuthSession,
 } from "@/lib/auth";
@@ -46,6 +47,21 @@ export function AuthPanel() {
     } else {
       toast.success("Acesso liberado.");
     }
+  }
+
+  async function aoRecuperar() {
+    setErro(null);
+    setAviso(null);
+    if (!email) {
+      setErro("Digite seu e-mail acima para receber o link de nova senha.");
+      return;
+    }
+    const resultado = await recuperarSenha(email);
+    if (!resultado.ok) {
+      setErro(resultado.erro);
+      return;
+    }
+    setAviso("Se esse e-mail tiver acesso, o link de nova senha chega em instantes.");
   }
 
   async function aoSair() {
@@ -133,6 +149,16 @@ export function AuthPanel() {
             placeholder="mínimo 6 caracteres"
           />
         </div>
+
+        {modo === "entrar" && (
+          <button
+            type="button"
+            onClick={aoRecuperar}
+            className="text-xs font-semibold text-brand-wine underline underline-offset-4"
+          >
+            Esqueci minha senha
+          </button>
+        )}
 
         {erro && (
           <p className="border-l-2 border-brand-wine bg-brand-wine-soft px-3 py-2 text-xs text-brand-wine">

@@ -69,6 +69,18 @@ export async function entrarComLovable(): Promise<Resultado> {
   return { ok: true };
 }
 
+export async function recuperarSenha(email: string): Promise<Resultado> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/reset-password`,
+  });
+  return error ? { ok: false, erro: error.message } : { ok: true };
+}
+
+export async function definirNovaSenha(senha: string): Promise<Resultado> {
+  const { error } = await supabase.auth.updateUser({ password: senha });
+  return error ? { ok: false, erro: error.message } : { ok: true };
+}
+
 export async function sair() {
   await supabase.auth.signOut();
 }
