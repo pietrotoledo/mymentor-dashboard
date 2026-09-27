@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Mail, Phone, Search, Trash2, UserPlus } from "lucide-react";
+import { BrainCircuit, Mail, Phone, Search, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { Badge } from "@/components/ui/badge";
@@ -214,6 +214,11 @@ function ClientesPage() {
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <Button asChild variant="outline" size="sm">
+                    <Link to="/disc" search={{ cliente: c.id }}>
+                      <BrainCircuit className="h-4 w-4" /> DISC
+                    </Link>
+                  </Button>
                   <Select
                     value={c.status}
                     onValueChange={(v) => updateCliente(c.id, { status: v as StatusCliente })}
