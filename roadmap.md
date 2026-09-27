@@ -11,4 +11,5 @@
 - [ ] Migrar os dados (hoje salvos apenas no navegador) para o banco — precisa confirmar antes: os registros de hoje são simulações de demonstração ou dados reais que não podem ser perdidos?
 - [ ] Substituir os textos provisórios da landing pelo conteúdo real: biografia e os números "20+/5/100%". O e-mail de contato já foi confirmado.
 
-- [ ] Adicionar ferramenta DISC completa ao sistema conforme o arquivo enviado (teste, cálculo fixo, resultados, comparação e relatório).
+- [x] Adicionar a estrutura completa da ferramenta DISC ao sistema (teste, cálculo fixo, resultados, comparação, leitura e histórico), sem inventar a base de pontuação ausente.
+- [ ] Inserir a tabela original do DISC (24 grupos, 96 características, mapeamentos, pesos e normalização) para liberar o teste e os cálculos reais.

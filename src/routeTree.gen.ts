@@ -15,6 +15,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAgendaRouteImport } from './routes/_authenticated.agenda'
 import { Route as AuthenticatedClientesRouteImport } from './routes/_authenticated.clientes'
 import { Route as AuthenticatedCrmRouteImport } from './routes/_authenticated.crm'
+import { Route as AuthenticatedDiscRouteImport } from './routes/_authenticated.disc'
 import { Route as AuthenticatedMetodoRouteImport } from './routes/_authenticated.metodo'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated.painel'
 import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated.relatorios'
@@ -48,6 +49,11 @@ const AuthenticatedCrmRoute = AuthenticatedCrmRouteImport.update({
   path: '/crm',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDiscRoute = AuthenticatedDiscRouteImport.update({
+  id: '/disc',
+  path: '/disc',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMetodoRoute = AuthenticatedMetodoRouteImport.update({
   id: '/metodo',
   path: '/metodo',
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/agenda': typeof AuthenticatedAgendaRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/crm': typeof AuthenticatedCrmRoute
+  '/disc': typeof AuthenticatedDiscRoute
   '/metodo': typeof AuthenticatedMetodoRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/agenda': typeof AuthenticatedAgendaRoute
   '/clientes': typeof AuthenticatedClientesRoute
   '/crm': typeof AuthenticatedCrmRoute
+  '/disc': typeof AuthenticatedDiscRoute
   '/metodo': typeof AuthenticatedMetodoRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/_authenticated/agenda': typeof AuthenticatedAgendaRoute
   '/_authenticated/clientes': typeof AuthenticatedClientesRoute
   '/_authenticated/crm': typeof AuthenticatedCrmRoute
+  '/_authenticated/disc': typeof AuthenticatedDiscRoute
   '/_authenticated/metodo': typeof AuthenticatedMetodoRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/clientes'
     | '/crm'
+    | '/disc'
     | '/metodo'
     | '/painel'
     | '/relatorios'
@@ -114,6 +124,7 @@ export interface FileRouteTypes {
     | '/agenda'
     | '/clientes'
     | '/crm'
+    | '/disc'
     | '/metodo'
     | '/painel'
     | '/relatorios'
@@ -125,6 +136,7 @@ export interface FileRouteTypes {
     | '/_authenticated/agenda'
     | '/_authenticated/clientes'
     | '/_authenticated/crm'
+    | '/_authenticated/disc'
     | '/_authenticated/metodo'
     | '/_authenticated/painel'
     | '/_authenticated/relatorios'
@@ -180,6 +192,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCrmRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/disc': {
+      id: '/_authenticated/disc'
+      path: '/disc'
+      fullPath: '/disc'
+      preLoaderRoute: typeof AuthenticatedDiscRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/metodo': {
       id: '/_authenticated/metodo'
       path: '/metodo'
@@ -208,6 +227,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAgendaRoute: typeof AuthenticatedAgendaRoute
   AuthenticatedClientesRoute: typeof AuthenticatedClientesRoute
   AuthenticatedCrmRoute: typeof AuthenticatedCrmRoute
+  AuthenticatedDiscRoute: typeof AuthenticatedDiscRoute
   AuthenticatedMetodoRoute: typeof AuthenticatedMetodoRoute
   AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
   AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
@@ -217,6 +237,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAgendaRoute: AuthenticatedAgendaRoute,
   AuthenticatedClientesRoute: AuthenticatedClientesRoute,
   AuthenticatedCrmRoute: AuthenticatedCrmRoute,
+  AuthenticatedDiscRoute: AuthenticatedDiscRoute,
   AuthenticatedMetodoRoute: AuthenticatedMetodoRoute,
   AuthenticatedPainelRoute: AuthenticatedPainelRoute,
   AuthenticatedRelatoriosRoute: AuthenticatedRelatoriosRoute,

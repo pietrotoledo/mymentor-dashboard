@@ -29,6 +29,8 @@ export const Route = createFileRoute("/_authenticated/relatorios")({
         property: "og:description",
         content: "Acompanhe receita, sessões e engajamento da sua mentoria em gráficos claros.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: RelatoriosPage,

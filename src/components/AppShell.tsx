@@ -7,6 +7,7 @@ import {
   Route as RouteIcon,
   KanbanSquare,
   LogOut,
+  BrainCircuit,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { sair, useAuthSession } from "@/lib/auth";
@@ -16,6 +17,7 @@ const nav = [
   { to: "/crm", label: "CRM", icon: KanbanSquare },
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
   { to: "/clientes", label: "Clientes", icon: Users },
+  { to: "/disc", label: "DISC", icon: BrainCircuit },
   { to: "/metodo", label: "Método", icon: RouteIcon },
   { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
 ] as const;
@@ -91,12 +93,12 @@ export function AppShell({
       <main className="mx-auto w-full max-w-6xl px-5 pt-6 pb-28 md:pb-14">{children}</main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
-        <div className="mx-auto flex max-w-lg">
+        <div className="mx-auto flex max-w-xl overflow-x-auto">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="flex flex-1 flex-col items-center gap-1 py-2.5 text-[11px] text-muted-foreground transition data-[status=active]:text-primary"
+              className="flex min-w-[54px] flex-1 flex-col items-center gap-1 py-2.5 text-[10px] text-muted-foreground transition data-[status=active]:text-primary"
             >
               <item.icon className="h-5 w-5" />
               {item.label}
