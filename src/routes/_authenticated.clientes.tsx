@@ -215,7 +215,7 @@ function ClientesPage() {
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <Button asChild variant="outline" size="sm">
-                    <Link to="/disc" search={{ cliente: c.id }}>
+                    <Link to="/disc">
                       <BrainCircuit className="h-4 w-4" /> DISC
                     </Link>
                   </Button>
