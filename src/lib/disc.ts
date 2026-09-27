@@ -58,10 +58,10 @@ export const FATORES_DISC: Array<{
   descricao: string;
   classe: string;
 }> = [
-  { id: "D", nome: "Dominância", descricao: "Resultado, decisão e assertividade", classe: "bg-red-500" },
-  { id: "I", nome: "Influência", descricao: "Comunicação, persuasão e entusiasmo", classe: "bg-amber-500" },
-  { id: "S", nome: "Estabilidade", descricao: "Constância, paciência e cooperação", classe: "bg-emerald-500" },
-  { id: "C", nome: "Conformidade", descricao: "Análise, precisão e qualidade", classe: "bg-sky-500" },
+  { id: "D", nome: "Dominância", descricao: "Resultado, decisão e assertividade", classe: "bg-destructive" },
+  { id: "I", nome: "Influência", descricao: "Comunicação, persuasão e entusiasmo", classe: "bg-accent" },
+  { id: "S", nome: "Estabilidade", descricao: "Constância, paciência e cooperação", classe: "bg-chart-3" },
+  { id: "C", nome: "Conformidade", descricao: "Análise, precisão e qualidade", classe: "bg-primary" },
 ];
 
 export function classificarDiferenca(valor: number) {

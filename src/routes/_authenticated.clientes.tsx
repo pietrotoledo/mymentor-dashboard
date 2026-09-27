@@ -40,6 +40,8 @@ export const Route = createFileRoute("/_authenticated/clientes")({
         property: "og:description",
         content: "Cadastro completo dos seus mentorados com objetivo, plano e histórico.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ClientesPage,
