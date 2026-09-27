@@ -13,3 +13,5 @@
 
 - [x] Adicionar a estrutura completa da ferramenta DISC ao sistema (teste, cálculo fixo, resultados, comparação, leitura e histórico), sem inventar a base de pontuação ausente.
 - [ ] Inserir a tabela original do DISC (24 grupos, 96 características, mapeamentos, pesos e normalização) para liberar o teste e os cálculos reais.
+- [ ] Adicionar histórico DISC por cliente, com data de realização e acesso aos relatórios anteriores.
+- [ ] Permitir o registro manual de um resultado DISC validado e gerar recomendações personalizadas de mentoria com Lovable AI.
