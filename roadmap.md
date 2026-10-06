@@ -15,3 +15,4 @@
 - [ ] Inserir a tabela original do DISC (24 grupos, 96 características, mapeamentos, pesos e normalização) para liberar o teste e os cálculos reais.
 - [ ] Adicionar histórico DISC por cliente, com data de realização e acesso aos relatórios anteriores.
 - [ ] Permitir o registro manual de um resultado DISC validado e gerar recomendações personalizadas de mentoria com Lovable AI.
+- [ ] Criar acesso individual do cliente por CPF e senha, com ativação segura e portal restrito ao projeto e trajetória do próprio cliente.
