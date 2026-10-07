@@ -10,6 +10,10 @@ import {
   BrainCircuit,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getAdminAccess } from "@/lib/access.functions";
+import { Button } from "@/components/ui/button";
 import { sair, useAuthSession } from "@/lib/auth";
 
 const nav = [
@@ -34,10 +38,31 @@ export function AppShell({
   children: ReactNode;
 }) {
   const { session } = useAuthSession();
+  const checkAccess = useServerFn(getAdminAccess);
+  const access = useQuery({
+    queryKey: ["admin-access", session?.user.id],
+    queryFn: () => checkAccess(),
+    enabled: Boolean(session),
+    retry: false,
+  });
 
   async function aoSair() {
     await sair();
     window.location.href = "/";
+  }
+
+  if (!access.data?.isAdmin) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-background p-6">
+        <div className="max-w-md text-center">
+          <h1 className="font-display text-2xl font-semibold">
+            {access.isPending ? "Verificando acesso…" : "Acesso restrito ao administrador"}
+          </h1>
+          {!access.isPending && <p className="mt-3 text-sm text-muted-foreground">Sua conta não tem permissão para acessar a gestão da mentoria.</p>}
+          <Button asChild variant="outline" className="mt-5"><Link to="/">Voltar ao início</Link></Button>
+        </div>
+      </main>
+    );
   }
 
   return (
@@ -65,6 +90,7 @@ export function AppShell({
               ))}
             </nav>
             <div className="flex items-center gap-3">
+              <span className="hidden text-xs font-semibold opacity-85 lg:inline">Administrador</span>
               {session?.user.email && (
                 <span className="hidden max-w-[180px] truncate text-xs opacity-70 lg:inline">
                   {session.user.email}

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Administrative access is verified by authenticated server functions reading public.user_roles; never grant permissions from browser storage or user metadata.

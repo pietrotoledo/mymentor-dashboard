@@ -14,7 +14,105 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      ai_access_state: {
+        Row: {
+          blocked: boolean
+          owner_id: string
+          reason: string
+          status: number
+          updated_at: string
+        }
+        Insert: {
+          blocked?: boolean
+          owner_id: string
+          reason?: string
+          status?: number
+          updated_at?: string
+        }
+        Update: {
+          blocked?: boolean
+          owner_id?: string
+          reason?: string
+          status?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mentoring_clients: {
+        Row: {
+          activated_at: string | null
+          auth_user_id: string | null
+          cpf_hash: string
+          email: string
+          id: string
+          invited_at: string | null
+          local_client_id: string
+          owner_id: string
+          snapshot: Json
+          updated_at: string
+        }
+        Insert: {
+          activated_at?: string | null
+          auth_user_id?: string | null
+          cpf_hash: string
+          email: string
+          id?: string
+          invited_at?: string | null
+          local_client_id: string
+          owner_id: string
+          snapshot?: Json
+          updated_at?: string
+        }
+        Update: {
+          activated_at?: string | null
+          auth_user_id?: string | null
+          cpf_hash?: string
+          email?: string
+          id?: string
+          invited_at?: string | null
+          local_client_id?: string
+          owner_id?: string
+          snapshot?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

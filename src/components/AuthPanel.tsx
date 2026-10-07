@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, LogOut, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import "@lovable.dev/cloud-auth-js/styles.css";
+import { getAdminAccess } from "@/lib/access.functions";
+import { Button } from "@/components/ui/button";
 import {
   criarConta,
   entrar,
@@ -21,6 +25,13 @@ const rotulo = "text-[11px] font-semibold uppercase tracking-[0.16em] text-brand
 
 export function AuthPanel() {
   const { session, carregando } = useAuthSession();
+  const checkAccess = useServerFn(getAdminAccess);
+  const access = useQuery({
+    queryKey: ["admin-access", session?.user.id],
+    queryFn: () => checkAccess(),
+    enabled: Boolean(session),
+    retry: false,
+  });
   const [modo, setModo] = useState<Modo>("entrar");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -82,20 +93,22 @@ export function AuthPanel() {
       <div className="border border-brand-line bg-card p-6 shadow-[var(--shadow-soft)]">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-muted">
           <ShieldCheck className="h-4 w-4 text-brand-wine" />
-          Acesso confirmado
+          {access.data?.isAdmin ? "Administrador · acesso completo" : "Conta conectada"}
         </div>
         <p className="mt-3 break-all font-serif text-xl text-brand-ink">
           {session.user.email ?? "Conta conectada"}
         </p>
         <p className="mt-2 text-sm text-brand-muted">
-          Seus clientes, sua agenda e seus relatórios estão esperando.
+          {access.data?.isAdmin
+            ? "Todas as funções: painel, agenda, clientes, CRM, DISC, método e relatórios."
+            : access.isPending ? "Verificando suas permissões…" : "Esta conta não tem permissão de administrador."}
         </p>
-        <Link
-          to="/painel"
-          className="mt-5 flex w-full items-center justify-center gap-2 bg-brand-wine px-4 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-brand-wine-strong"
-        >
-          Acessar o sistema <ArrowRight className="h-4 w-4" />
-        </Link>
+        {access.data?.isAdmin && (
+          <Button asChild className="mt-5 w-full rounded-none">
+            <Link to="/painel">Acessar como administrador <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
+        )}
+        {access.isError && <p role="alert" className="mt-3 text-sm text-destructive">Não foi possível verificar suas permissões. Atualize a página.</p>}
         <button
           type="button"
           onClick={aoSair}
@@ -109,7 +122,7 @@ export function AuthPanel() {
 
   return (
     <div className="border border-brand-line bg-card p-6 shadow-[var(--shadow-soft)]">
-      <p className={rotulo}>{modo === "entrar" ? "Acesso ao sistema" : "Criar acesso"}</p>
+      <p className={rotulo}>{modo === "entrar" ? "Acesso do administrador" : "Criar acesso"}</p>
       <h2 className="mt-2 font-serif text-2xl leading-tight text-brand-ink">
         {modo === "entrar" ? "Entrar na minha área" : "Criar meu login"}
       </h2>
