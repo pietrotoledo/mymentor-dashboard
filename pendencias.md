@@ -80,6 +80,11 @@ Etapa 3 preparada e testada localmente; aplicação no Supabase remoto pendente.
 
 ## Já preparado
 
+- [x] Navegação lateral esquerda com logo, nomes das seções e menu móvel.
+- [x] Pesquisa de clientes por nome, empresa, e-mail, telefone e objetivo; filtros e ordenação.
+- [x] Detalhes e edição de cadastro, status/fase rotulados e conclusão sem exclusão de histórico.
+- [x] Busca no cabeçalho, atalhos no painel e abertura de DISC com o cliente selecionado.
+
 - [x] Landing incorporada ao sistema, com acesso em `/acesso` e identidade visual preservada.
 - [x] Público inicial ajustado para pequenos negócios e primeiro empreendimento.
 - [x] Registro manual e histórico local DISC.

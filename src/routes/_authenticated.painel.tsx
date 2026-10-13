@@ -14,14 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import {
-  ArrowUpRight,
-  CalendarClock,
-  CheckCircle2,
-  Target,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import { ArrowUpRight, CalendarClock, CheckCircle2, Target, TrendingUp, Users } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -144,12 +137,31 @@ function Painel() {
         </Button>
       }
     >
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+      <section
+        className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-5"
+        aria-label="Ações do dia"
+      >
+        <div>
+          <h2 className="font-display text-lg font-semibold">Por onde vamos começar?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Encontre um cliente ou confira os próximos encontros.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild className="min-h-12">
+            <Link to="/clientes">Pesquisar clientes</Link>
+          </Button>
+          <Button asChild variant="outline" className="min-h-12">
+            <Link to="/agenda">Ver agenda</Link>
+          </Button>
+        </div>
+      </section>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-3 2xl:grid-cols-5">
         {kpis.map((k) => (
           <Card key={k.label} className="border-border/70 shadow-[var(--shadow-soft)]">
             <CardContent className="p-4">
               <k.icon className="h-4 w-4 text-primary" />
-              <p className="mt-3 font-display text-xl font-semibold">{k.valor}</p>
+              <p className="mt-3 break-words font-display text-xl font-semibold">{k.valor}</p>
               <p className="text-xs text-muted-foreground">{k.label}</p>
             </CardContent>
           </Card>
@@ -205,10 +217,7 @@ function Painel() {
                     <Cell key={i} fill={CORES[i % CORES.length]} />
                   ))}
                 </Pie>
-                <Tooltip
-                  contentStyle={tooltipStyle}
-                  formatter={(v: number) => moeda(Number(v))}
-                />
+                <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => moeda(Number(v))} />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>
@@ -246,16 +255,20 @@ function Painel() {
 
         <Card className="border-border/70 shadow-[var(--shadow-soft)]">
           <CardHeader className="pb-2">
-            <CardTitle className="font-display text-base">
-              Mentorados por fase do método
-            </CardTitle>
+            <CardTitle className="font-display text-base">Mentorados por fase do método</CardTitle>
           </CardHeader>
           <CardContent className="h-[240px] pl-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={porFase} margin={{ top: 8, right: 16, bottom: 0, left: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis dataKey="fase" tickLine={false} axisLine={false} fontSize={12} />
-                <YAxis tickLine={false} axisLine={false} fontSize={12} width={32} allowDecimals={false} />
+                <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  fontSize={12}
+                  width={32}
+                  allowDecimals={false}
+                />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: "var(--muted)" }} />
                 <Bar dataKey="clientes" fill="var(--chart-3)" radius={[6, 6, 0, 0]} barSize={34} />
               </BarChart>
@@ -282,7 +295,8 @@ function Painel() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{s.tema}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {clienteById(s.clienteId)?.nome ?? "Cliente"} · {fmtData(s.data)} · {s.duracao}min
+                      {clienteById(s.clienteId)?.nome ?? "Cliente"} · {fmtData(s.data)} ·{" "}
+                      {s.duracao}min
                     </p>
                   </div>
                 </CardContent>

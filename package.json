@@ -12,6 +12,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test:backup": "node --test tests/backup-audit.test.mjs",
+    "test:clientes": "node --test tests/clientes-search.test.mjs",
     "test:db": "node --test tests/database.test.mjs",
     "lovable:check": "node scripts/verificar-lovable.mjs"
   },

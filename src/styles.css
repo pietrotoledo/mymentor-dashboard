@@ -97,7 +97,8 @@
   --sidebar-ring: oklch(0.42 0.09 205);
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --shadow-soft: 0 1px 2px oklch(0.24 0.03 260 / 0.05), 0 10px 30px -18px oklch(0.24 0.03 260 / 0.35);
+  --shadow-soft:
+    0 1px 2px oklch(0.24 0.03 260 / 0.05), 0 10px 30px -18px oklch(0.24 0.03 260 / 0.35);
   --gradient-deep: linear-gradient(135deg, oklch(0.25 0.043 245) 0%, oklch(0.32 0.056 245) 100%);
 
   /* Agenda: cores por plano e status */
@@ -125,8 +126,6 @@
   --brand-muted: oklch(0.55 0.02 255);
   --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 }
-
-
 
 .dark {
   --background: oklch(0.129 0.042 264.695);
@@ -210,7 +209,10 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, .font-display {
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
@@ -223,4 +225,33 @@
 @utility surface-deep {
   background-image: var(--gradient-deep);
   color: oklch(0.985 0.01 90);
+}
+
+/* Controles da gestão: tamanhos confortáveis, sem alterar a apresentação pública. */
+.management-shell .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.management-shell button:not([role="combobox"]),
+.management-shell input:not([type="checkbox"]):not([type="radio"]),
+.management-shell select,
+.management-shell [role="combobox"] {
+  min-height: 44px;
+}
+.management-shell button:focus-visible,
+.management-shell a:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.management-shell aside a:focus-visible,
+.management-shell aside button:focus-visible {
+  outline-color: #e5d7b4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .management-shell *,
+  .management-shell *::before,
+  .management-shell *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
