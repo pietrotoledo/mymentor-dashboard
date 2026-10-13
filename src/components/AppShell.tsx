@@ -8,6 +8,8 @@ import {
   KanbanSquare,
   LogOut,
   BrainCircuit,
+  FileText,
+  Database,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -15,15 +17,21 @@ import { useServerFn } from "@tanstack/react-start";
 import { getAdminAccess } from "@/lib/access.functions";
 import { Button } from "@/components/ui/button";
 import { sair, useAuthSession } from "@/lib/auth";
+import { exportarBackupLocal } from "@/lib/backup";
+import { Brand } from "@/components/Brand";
+import { useMentoria } from "@/lib/mentoria-store";
+import { toast } from "sonner";
 
 const nav = [
   { to: "/painel", label: "Painel", icon: LayoutDashboard },
   { to: "/crm", label: "CRM", icon: KanbanSquare },
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
   { to: "/clientes", label: "Clientes", icon: Users },
+  { to: "/propostas", label: "Propostas", icon: FileText },
   { to: "/disc", label: "DISC", icon: BrainCircuit },
   { to: "/metodo", label: "Método", icon: RouteIcon },
   { to: "/relatorios", label: "Relatórios", icon: BarChart3 },
+  { to: "/dados", label: "Dados", icon: Database },
 ] as const;
 
 export function AppShell({
@@ -38,6 +46,11 @@ export function AppShell({
   children: ReactNode;
 }) {
   const { session } = useAuthSession();
+  const { erroArmazenamento, tipoErroArmazenamento, clientes, sessoes, leads } = useMentoria();
+  function exportar(sessao = false) {
+    try { exportarBackupLocal(sessao ? { clientes, sessoes, leads } : undefined); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Não foi possível exportar os dados."); }
+  }
   const checkAccess = useServerFn(getAdminAccess);
   const access = useQuery({
     queryKey: ["admin-access", session?.user.id],
@@ -69,16 +82,11 @@ export function AppShell({
     <div className="min-h-screen bg-background">
       <header className="surface-deep">
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-8">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <Link to="/" className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-display text-sm font-bold text-accent-foreground">
-                M
-              </span>
-              <span className="font-display text-sm font-semibold tracking-tight opacity-90">
-                Mentoria OS
-              </span>
+              <Brand dark />
             </Link>
-            <nav className="hidden gap-1 md:flex">
+            <nav className="hidden flex-wrap gap-1 md:flex" aria-label="Gestão">
               {nav.map((item) => (
                 <Link
                   key={item.to}
@@ -116,7 +124,17 @@ export function AppShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-5 pt-6 pb-28 md:pb-14">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-5 pt-6 pb-28 md:pb-14">
+        {erroArmazenamento && <p role="alert" className="mb-4 rounded-md border border-destructive/30 p-3 text-sm text-destructive">{erroArmazenamento}</p>}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 text-sm">
+          <p className="text-muted-foreground">Os registros desta versão ficam neste navegador. Exporte uma cópia para guardá-los.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => exportar()}>Exportar dados salvos</Button>
+            {tipoErroArmazenamento === "gravacao" && <Button size="sm" onClick={() => exportar(true)}>Exportar alterações da sessão</Button>}
+          </div>
+        </div>
+        {children}
+      </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur md:hidden">
         <div className="mx-auto flex max-w-xl overflow-x-auto">

@@ -44,6 +44,7 @@ export interface AnaliseDisc {
   leituraConsultor: string;
   relatorio?: string;
   dossie?: string;
+  origem?: string;
 }
 
 // A configuração permanece vazia até a inclusão da tabela original citada no prompt.

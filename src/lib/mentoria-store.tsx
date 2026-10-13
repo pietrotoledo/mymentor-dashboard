@@ -57,6 +57,8 @@ export interface Lead {
 }
 
 interface Store {
+  erroArmazenamento: string | null;
+  tipoErroArmazenamento: "leitura" | "gravacao" | null;
   clientes: Cliente[];
   sessoes: Sessao[];
   leads: Lead[];
@@ -186,31 +188,42 @@ export function MentoriaProvider({ children }: { children: ReactNode }) {
   const [clientes, setClientes] = useState<Cliente[]>(CLIENTES_SEED);
   const [sessoes, setSessoes] = useState<Sessao[]>(SESSOES_SEED);
   const [leads, setLeads] = useState<Lead[]>(LEADS_SEED);
+  const [carregado, setCarregado] = useState(false);
+  const [erroArmazenamento, setErroArmazenamento] = useState<string | null>(null);
+  const [tipoErroArmazenamento, setTipoErroArmazenamento] = useState<"leitura" | "gravacao" | null>(null);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.clientes) || !Array.isArray(parsed.sessoes) || !Array.isArray(parsed.leads)) throw new Error("Formato inválido");
         if (parsed.clientes) setClientes(parsed.clientes);
         if (parsed.sessoes) setSessoes(parsed.sessoes);
         if (parsed.leads) setLeads(parsed.leads);
       }
     } catch {
-      /* ignore */
+      setErroArmazenamento("Os dados locais não puderam ser lidos. Exporte a cópia original e confira em Dados antes de continuar. As alterações desta sessão não serão salvas.");
+      setTipoErroArmazenamento("leitura");
+    } finally {
+      setCarregado(true);
     }
   }, []);
 
   useEffect(() => {
+    if (!carregado || erroArmazenamento) return;
     try {
       localStorage.setItem(KEY, JSON.stringify({ clientes, sessoes, leads }));
     } catch {
-      /* ignore */
+      setErroArmazenamento("Não foi possível salvar no navegador. Use Exportar alterações da sessão antes de sair para preservar a gestão atual.");
+      setTipoErroArmazenamento("gravacao");
     }
-  }, [clientes, sessoes, leads]);
+  }, [clientes, sessoes, leads, carregado, erroArmazenamento]);
 
   const value = useMemo<Store>(
     () => ({
+      erroArmazenamento,
+      tipoErroArmazenamento,
       clientes,
       sessoes,
       leads,
@@ -231,7 +244,7 @@ export function MentoriaProvider({ children }: { children: ReactNode }) {
       removeLead: (id) => setLeads((prev) => prev.filter((l) => l.id !== id)),
       converterLead: (id) => {
         const lead = leads.find((l) => l.id === id);
-        if (!lead) return;
+        if (!lead || lead.etapa === "ganho") return;
         setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, etapa: "ganho" } : l)));
         setClientes((prev) => [
           {
@@ -253,7 +266,7 @@ export function MentoriaProvider({ children }: { children: ReactNode }) {
       },
       clienteById: (id) => clientes.find((c) => c.id === id),
     }),
-    [clientes, sessoes, leads],
+    [clientes, sessoes, leads, erroArmazenamento, tipoErroArmazenamento],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
+import { ManualDisc } from "@/components/ManualDisc";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -84,10 +85,12 @@ function DiscPage() {
 
   const cliente = clientes.find((item) => item.id === clienteId);
   const historico = useMemo(
-    () => analises.filter((item) => !clienteId || item.clienteId === clienteId),
+    () => analises.filter((item) => !clienteId || item.clienteId === clienteId).sort((a, b) => Date.parse(b.data) - Date.parse(a.data)),
     [analises, clienteId],
   );
   const questaoAtual = QUESTOES_DISC[etapa];
+  const leituraAtual = historico[0]?.leituraConsultor ?? "";
+  useEffect(() => { setLeitura(leituraAtual); }, [clienteId, leituraAtual]);
 
   function selecionarMais(id: string) {
     setMais(id);
@@ -127,11 +130,14 @@ function DiscPage() {
       toast.error("Selecione um cliente primeiro.");
       return;
     }
+    const atual = historico[0];
+    if (!atual) { toast.error("Registre um resultado antes de salvar a leitura."); return; }
     const proxima = analises.map((item) =>
-      item.clienteId === clienteId ? { ...item, leituraConsultor: leitura.slice(0, 4000) } : item,
+      item.id === atual.id ? { ...item, leituraConsultor: leitura.slice(0, 4000) } : item,
     );
+    try { salvarAnalisesDisc(proxima); }
+    catch { toast.error("Não foi possível salvar a leitura neste navegador."); return; }
     setAnalises(proxima);
-    salvarAnalisesDisc(proxima);
     toast.success(historico.length ? "Leitura estratégica salva." : "A leitura será vinculada ao primeiro resultado deste cliente.");
   }
 
@@ -192,7 +198,13 @@ function DiscPage() {
         ))}
       </div>
 
-      <Tabs defaultValue="teste" className="mt-7">
+      <ManualDisc key={clienteId} clienteId={clienteId} onSave={(analise) => {
+        const proxima = [analise, ...analises];
+        salvarAnalisesDisc(proxima);
+        setAnalises(proxima);
+      }} />
+
+      <Tabs defaultValue="resultado" className="mt-7">
         <TabsList className="grid h-auto w-full grid-cols-3 md:w-[520px]">
           <TabsTrigger value="teste"><ClipboardList className="mr-2 h-4 w-4" />Teste</TabsTrigger>
           <TabsTrigger value="resultado"><FileChartColumn className="mr-2 h-4 w-4" />Resultados</TabsTrigger>
@@ -254,8 +266,10 @@ function DiscPage() {
                   <CardContent className="p-5">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div><p className="font-semibold">Perfil {analise.resultado.predominante}/{analise.resultado.secundario}</p><p className="text-xs text-muted-foreground">{new Date(analise.data).toLocaleDateString("pt-BR")}</p></div>
-                      <Button variant="outline" size="sm">Ver análise <ArrowRight /></Button>
+                      <span className="text-xs text-muted-foreground">{analise.origem || "Teste DISC"}</span>
                     </div>
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">{FATORES_DISC.map(fator => <div key={fator.id} className="rounded-md bg-secondary p-3 text-sm"><strong>{fator.id}</strong><p>Natural: {analise.resultado.natural[fator.id]}%</p><p>Adaptado: {analise.resultado.adaptado[fator.id]}%</p></div>)}</div>
+                    {analise.leituraConsultor && <p className="mt-4 whitespace-pre-wrap text-sm">{analise.leituraConsultor}</p>}
                   </CardContent>
                 </Card>
               ))}

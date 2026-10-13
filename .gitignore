@@ -1,4 +1,9 @@
 # Logs
+.env.*
+!.env.example
+.cache/
+.logs/
+.npm-cache/
 logs
 *.log
 npm-debug.log*

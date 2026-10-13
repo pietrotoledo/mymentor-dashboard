@@ -16,6 +16,12 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
+Atualização de integração: landing com fotos e logo original, acesso em `/acesso`, propostas e conferência de dados em `/dados`. As telas ainda usam armazenamento local. A migração aditiva em `supabase/migrations` foi testada localmente e não foi executada no banco remoto nesta entrega.
+
+Verificações: `npm run typecheck`, `npm run test:backup` e `npm run build`. Para os testes de banco: instale `@electric-sql/pglite@0.5.9` em `.cache/db-validation` e execute `npm run test:db`.
+
+O backend Cloud, suas integrações de autenticação, o arquivo de ambiente existente e o histórico deste repositório foram preservados. Não foram enviados áudios, transcrições brutas, dados reais ou runtime OmniRoute.
+
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh

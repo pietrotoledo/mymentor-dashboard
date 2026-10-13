@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { MentoriaProvider } from "../lib/mentoria-store";
 import { Toaster } from "../components/ui/sonner";
 
 
@@ -81,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mentoria OS — Gestão de mentorias" },
+      { title: "Crescimento de Verdade — Gestão de mentorias" },
       {
         name: "description",
         content:
           "Sistema para mentores: agenda de sessões, cadastro de clientes e relatórios de resultado.",
       },
-      { name: "author", content: "Mentoria OS" },
-      { property: "og:title", content: "Mentoria OS — Gestão de mentorias" },
+      { name: "author", content: "Crescimento de Verdade" },
+      { property: "og:title", content: "Crescimento de Verdade — Gestão de mentorias" },
       {
         property: "og:description",
         content: "Agenda, clientes e relatórios do seu negócio de mentoria em um só lugar.",
@@ -105,9 +104,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/marca/logo-simbolo.png", type: "image/png" },
     ],
   }),
 
@@ -136,11 +135,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MentoriaProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <Toaster position="top-center" />
-      </MentoriaProvider>
     </QueryClientProvider>
   );
 }

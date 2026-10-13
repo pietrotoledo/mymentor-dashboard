@@ -1,0 +1,14 @@
+{
+  "projectId": "c09fbe28-a3f1-4046-b26f-431857269198",
+  "projectUrl": "https://lovable.dev/projects/c09fbe28-a3f1-4046-b26f-431857269198",
+  "sourceDirectory": ".",
+  "backendPreference": "lovable-cloud",
+  "cloudDatabaseVerified": false,
+  "domainOwned": true,
+  "supabaseProjectRef": "yjhtmodhnaeqgktlafxg",
+  "repositoryUrl": "https://github.com/pietrotoledo/mymentor-dashboard",
+  "developmentBranch": "main",
+  "repositoryConnectionReportedByUser": true,
+  "repositoryConnectionVerified": true,
+  "repositoryConnectionEvidence": "User screenshot and project README identify mymentor-dashboard/main"
+}
