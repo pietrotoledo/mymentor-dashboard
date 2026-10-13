@@ -180,7 +180,7 @@ export function PublicLanding() {
             participou da criação e condução de empresas nos setores de logística, transporte e armazenagem, com atuação nacional.
           </p>
           <p>
-            São mais de 20 anos empreendendo, estudando mercados, tecnologia, gestão e comportamento. Com formação
+            São mais de 2 décadas empreendendo, estudando mercados, tecnologia, gestão e comportamento. Com formação
             complementar em administração pela FGV, além de cursos, imersões e experiências em consultoria, Bruno reúne
             conhecimento técnico e a vivência de quem também enfrentou crises, perdas, mudanças de rota e recomeços.
           </p>
