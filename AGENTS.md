@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Administrative access is verified by authenticated server functions reading public.user_roles; never grant permissions from browser storage or user metadata.
+- Password fields use the shared PasswordInput control so visibility toggles remain accessible and consistent across sign-in, registration and password recovery.

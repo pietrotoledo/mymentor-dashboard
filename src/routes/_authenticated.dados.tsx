@@ -4,7 +4,17 @@ import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { analisarBackup, obterCopiaLocal } from "@/lib/backup-audit";
 
-export const Route = createFileRoute("/_authenticated/dados")({ component: Dados });
+export const Route = createFileRoute("/_authenticated/dados")({
+  head: () => ({ meta: [
+    { title: "Conferência dos dados — Crescimento de Verdade" },
+    { name: "description", content: "Confira as cópias e o inventário dos dados da sua mentoria." },
+    { property: "og:title", content: "Conferência dos dados — Crescimento de Verdade" },
+    { property: "og:description", content: "Confira as cópias e o inventário dos dados da sua mentoria." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: Dados,
+});
 type Auditoria = ReturnType<typeof analisarBackup>;
 const labels = { clientes: "Clientes", sessoes: "Sessões", leads: "Leads", disc: "Avaliações DISC", propostas: "Propostas", rascunhosDisc: "Rascunhos DISC" };
 

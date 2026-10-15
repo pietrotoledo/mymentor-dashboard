@@ -55,6 +55,10 @@ export const Route = createFileRoute("/_authenticated/clientes")({
     meta: [
       { title: "Clientes — Crescimento de Verdade" },
       { name: "description", content: "Encontre clientes e acompanhe sua mentoria." },
+      { property: "og:title", content: "Clientes — Crescimento de Verdade" },
+      { property: "og:description", content: "Encontre clientes e acompanhe sua mentoria." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ClientesPage,
