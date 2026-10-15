@@ -137,9 +137,9 @@ export function AppShell({
       </a>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-[#0f2538] lg:flex">
         <Link
-          to="/"
+          to="/painel"
           className="block shrink-0 px-6 py-7"
-          aria-label="Crescimento de Verdade — página inicial"
+          aria-label="Crescimento de Verdade — painel do sistema"
         >
           <Brand dark />
         </Link>
@@ -253,6 +253,17 @@ export function AppShell({
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-sm text-muted-foreground">
             <p>Dados salvos neste navegador. Guarde uma cópia regularmente.</p>
             <div className="flex flex-wrap gap-2">
+              <Button
+                variant="link"
+                className="min-h-11 text-muted-foreground"
+                onClick={() => {
+                  if (window.confirm("Deseja ir para a página pública? Você continuará conectado ao sistema.")) {
+                    void navigate({ to: "/" });
+                  }
+                }}
+              >
+                Página pública
+              </Button>
               <Button variant="outline" className="min-h-11" onClick={() => exportar()}>
                 <Download className="h-4 w-4" />
                 Exportar dados salvos

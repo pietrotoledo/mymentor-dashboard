@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import "@lovable.dev/cloud-auth-js/styles.css";
 import { getAdminAccess } from "@/lib/access.functions";
 import { Button } from "@/components/ui/button";
+import { PasswordInput } from "@/components/PasswordInput";
 import {
   criarConta,
   entrar,
@@ -150,15 +151,14 @@ export function AuthPanel() {
           <label className={rotulo} htmlFor="auth-senha">
             Senha
           </label>
-          <input
+          <PasswordInput
             id="auth-senha"
-            type="password"
             required
             minLength={6}
             autoComplete={modo === "entrar" ? "current-password" : "new-password"}
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
-            className={`${campo} mt-1.5`}
+            className={campo}
             placeholder="mínimo 6 caracteres"
           />
         </div>

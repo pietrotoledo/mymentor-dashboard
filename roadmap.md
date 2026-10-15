@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Concluído
+- [x] Deixar o retorno à página pública discreto, com confirmação, mantendo a marca ligada ao painel; adicionar olhinho nos campos de login, cadastro e recuperação de senha.
 - [x] Tela inicial `/` virou landing page no estilo da referência (cabeçalho fixo, hero com título serifado, seções "Para quem", "Soluções", "Biografia", "Método", "Contato", rodapé).
 - [x] Lado direito do hero: painel de acesso real (e-mail + senha, "Esqueci minha senha", "Criar conta", Google e Lovable).
 - [x] Login de verdade ativado no Lovable Cloud (e-mail/senha + Google + Lovable).

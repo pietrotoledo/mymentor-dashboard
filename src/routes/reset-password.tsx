@@ -4,6 +4,7 @@ import { ArrowRight, KeyRound, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { definirNovaSenha } from "@/lib/auth";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
@@ -142,15 +143,14 @@ function DefinirNovaSenha() {
                 <label className={rotulo} htmlFor="nova-senha">
                   Nova senha
                 </label>
-                <input
+                <PasswordInput
                   id="nova-senha"
-                  type="password"
                   required
                   minLength={6}
                   autoComplete="new-password"
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
-                  className={`${campo} mt-1.5`}
+                  className={campo}
                   placeholder="mínimo 6 caracteres"
                 />
               </div>
@@ -158,15 +158,14 @@ function DefinirNovaSenha() {
                 <label className={rotulo} htmlFor="confirmar-senha">
                   Repetir nova senha
                 </label>
-                <input
+                <PasswordInput
                   id="confirmar-senha"
-                  type="password"
                   required
                   minLength={6}
                   autoComplete="new-password"
                   value={confirmacao}
                   onChange={(e) => setConfirmacao(e.target.value)}
-                  className={`${campo} mt-1.5`}
+                  className={campo}
                   placeholder="digite de novo"
                 />
               </div>
