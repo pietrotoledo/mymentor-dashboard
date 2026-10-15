@@ -3,7 +3,15 @@ import { AuthPanel } from "@/components/AuthPanel";
 import { Brand } from "@/components/Brand";
 
 export const Route = createFileRoute("/acesso")({
-  head: () => ({ meta: [{ title: "Acesso | Crescimento de Verdade" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+    { title: "Acesso | Crescimento de Verdade" },
+    { name: "description", content: "Entre na sua área de gestão da mentoria Crescimento de Verdade." },
+    { property: "og:title", content: "Acesso | Crescimento de Verdade" },
+    { property: "og:description", content: "Acesse a gestão de clientes, agenda e acompanhamento da mentoria." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: Acesso,
 });
 

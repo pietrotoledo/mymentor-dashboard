@@ -4,7 +4,17 @@ import { AppShell } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { useMentoria } from "@/lib/mentoria-store";
 
-export const Route = createFileRoute("/_authenticated/propostas")({ component: Propostas });
+export const Route = createFileRoute("/_authenticated/propostas")({
+  head: () => ({ meta: [
+    { title: "Propostas — Crescimento de Verdade" },
+    { name: "description", content: "Organize propostas e termos comerciais da mentoria." },
+    { property: "og:title", content: "Propostas — Crescimento de Verdade" },
+    { property: "og:description", content: "Organize propostas e termos comerciais da mentoria." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: Propostas,
+});
 interface Proposta { id: string; clienteId: string; escopo: string; encontros: number; frequencia: string; valor: number; pagamento: string; criadaEm: string }
 const KEY = "crescimento-propostas-v1";
 
