@@ -1,0 +1,44 @@
+// Leitura de arquivos exportados por outros sistemas (CSV ou JSON). Só copia valores; nunca calcula.
+export interface DadosImportados {
+  origem?: string; data?: string; predominante?: string; secundario?: string;
+  natural: Partial<Record<"D" | "I" | "S" | "C", number>>;
+  adaptado: Partial<Record<"D" | "I" | "S" | "C", number>>;
+}
+
+const FAT = ["D", "I", "S", "C"] as const;
+const num = (v: unknown) => {
+  const n = Number(String(v ?? "").replace("%", "").replace(",", ".").trim());
+  return String(v ?? "").trim() !== "" && Number.isFinite(n) ? n : undefined;
+};
+
+function deObjeto(o: Record<string, unknown>): DadosImportados {
+  const norm: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(o)) norm[k.toLowerCase().replace(/[\s.-]+/g, "_")] = v;
+  const nat = (norm.natural ?? {}) as Record<string, unknown>;
+  const adp = (norm.adaptado ?? norm.adapted ?? {}) as Record<string, unknown>;
+  const r: DadosImportados = {
+    origem: norm.origem ? String(norm.origem) : undefined,
+    data: norm.data ? String(norm.data).slice(0, 10) : undefined,
+    predominante: norm.predominante ? String(norm.predominante).toUpperCase() : undefined,
+    secundario: norm.secundario ? String(norm.secundario).toUpperCase() : undefined,
+    natural: {}, adaptado: {},
+  };
+  for (const f of FAT) {
+    r.natural[f] = num(typeof nat === "object" ? nat[f] ?? nat[f.toLowerCase()] : undefined) ?? num(norm[`natural_${f.toLowerCase()}`]);
+    r.adaptado[f] = num(typeof adp === "object" ? adp[f] ?? adp[f.toLowerCase()] : undefined) ?? num(norm[`adaptado_${f.toLowerCase()}`]);
+  }
+  return r;
+}
+
+export function lerArquivoSistema(texto: string, nome: string): DadosImportados {
+  if (nome.toLowerCase().endsWith(".json")) {
+    const j = JSON.parse(texto);
+    return deObjeto(Array.isArray(j) ? j[0] : j.resultado ? { ...j, ...j.resultado } : j);
+  }
+  const linhas = texto.trim().split(/\r?\n/);
+  const sep = linhas[0].includes(";") ? ";" : ",";
+  const cab = linhas[0].split(sep).map((c) => c.trim());
+  const val = (linhas[1] ?? "").split(sep);
+  if (cab.length < 2 || !val.length) throw new Error("CSV sem dados.");
+  return deObjeto(Object.fromEntries(cab.map((c, i) => [c, val[i]?.trim()])));
+}
