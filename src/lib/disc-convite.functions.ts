@@ -27,7 +27,7 @@ export const enviarRespostasDisc = createServerFn({ method: "POST" })
     const { natural, adaptado } = calcularPerfis(data.respostas);
     const { data: linhas, error } = await supabaseAdmin
       .from("disc_convites")
-      .update({ status: "respondido", respostas: data.respostas, perfil_natural: natural, perfil_adaptado: adaptado, respondido_em: new Date().toISOString() })
+      .update({ status: "respondido", respostas: JSON.parse(JSON.stringify(data.respostas)), perfil_natural: { ...natural }, perfil_adaptado: { ...adaptado }, respondido_em: new Date().toISOString() })
       .eq("token", data.token).eq("status", "pendente").select("id");
     if (error) throw new Error("Não foi possível enviar suas respostas. Tente novamente.");
     if (!linhas?.length) throw new Error("Este teste já foi respondido ou o link não existe.");

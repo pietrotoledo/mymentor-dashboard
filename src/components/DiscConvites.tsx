@@ -52,7 +52,7 @@ export function DiscConvites({ cliente, analises, onImportar }: {
     const token = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     const { error } = await supabase.from("disc_convites").insert({ token, cliente_id: cliente.id, cliente_nome: cliente.nome });
     setCriando(false);
-    if (error) return toast.error("Não foi possível criar o link.");
+    if (error) { toast.error("Não foi possível criar o link."); return; }
     await navigator.clipboard?.writeText(linkDe(token)).catch(() => {});
     toast.success("Link criado e copiado. Envie ao cliente.");
     void carregar();
