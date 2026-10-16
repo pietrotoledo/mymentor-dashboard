@@ -38,6 +38,48 @@ export type Database = {
         }
         Relationships: []
       }
+      disc_convites: {
+        Row: {
+          cliente_id: string
+          cliente_nome: string
+          created_at: string
+          id: string
+          owner_id: string
+          perfil_adaptado: Json | null
+          perfil_natural: Json | null
+          respondido_em: string | null
+          respostas: Json | null
+          status: string
+          token: string
+        }
+        Insert: {
+          cliente_id: string
+          cliente_nome: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          perfil_adaptado?: Json | null
+          perfil_natural?: Json | null
+          respondido_em?: string | null
+          respostas?: Json | null
+          status?: string
+          token: string
+        }
+        Update: {
+          cliente_id?: string
+          cliente_nome?: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          perfil_adaptado?: Json | null
+          perfil_natural?: Json | null
+          respondido_em?: string | null
+          respostas?: Json | null
+          status?: string
+          token?: string
+        }
+        Relationships: []
+      }
       mentoring_clients: {
         Row: {
           activated_at: string | null
@@ -118,7 +160,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_cv_admin: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

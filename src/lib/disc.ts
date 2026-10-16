@@ -1,3 +1,4 @@
+import { GRUPOS, calcularPerfis, type Letra } from "./disc-motor";
 export type FatorDisc = "D" | "I" | "S" | "C";
 
 export interface OpcaoDisc {
@@ -47,9 +48,12 @@ export interface AnaliseDisc {
   origem?: string;
 }
 
-// A configuração permanece vazia até a inclusão da tabela original citada no prompt.
-// Nenhuma questão, peso ou pontuação é inferida pelo sistema ou por IA.
-export const QUESTOES_DISC: QuestaoDisc[] = [];
+
+// Questionário oficial Crescimento de Verdade (24 grupos, opções A–D).
+export const QUESTOES_DISC: QuestaoDisc[] = GRUPOS.map((textos, i) => ({
+  numero: i + 1,
+  opcoes: textos.map((texto, j) => ({ id: "ABCD"[j]!, texto, fatorMais: "D", fatorMenos: "D", pesoMais: 0, pesoMenos: 0 })) as QuestaoDisc["opcoes"],
+}));
 export const TOTAL_ETAPAS_DISC = 24;
 export const DISC_CONFIGURADO = QUESTOES_DISC.length === TOTAL_ETAPAS_DISC;
 
@@ -66,62 +70,33 @@ export const FATORES_DISC: Array<{
 ];
 
 export function classificarDiferenca(valor: number) {
-  if (valor <= 10) return "Variação natural";
-  if (valor <= 19) return "Adaptação relevante";
-  return "Adaptação elevada";
+  const v = Math.abs(valor);
+  if (v <= 10) return "Oscilação comum";
+  if (v <= 19) return "Adaptação consciente";
+  return "Distorção comportamental";
 }
 
-export function calcularDisc(
-  respostas: RespostaDisc[],
-  questoes: QuestaoDisc[] = QUESTOES_DISC,
-): ResultadoDisc {
-  if (questoes.length !== TOTAL_ETAPAS_DISC) {
-    throw new Error("A tabela original do DISC ainda não foi configurada.");
-  }
-  if (respostas.length !== TOTAL_ETAPAS_DISC) {
-    throw new Error("O teste precisa ter 24 respostas completas.");
-  }
-
-  const natural: PontuacaoDisc = { D: 0, I: 0, S: 0, C: 0 };
-  const adaptado: PontuacaoDisc = { D: 0, I: 0, S: 0, C: 0 };
-
-  respostas.forEach((resposta) => {
-    const questao = questoes.find((item) => item.numero === resposta.questao);
-    const mais = questao?.opcoes.find((item) => item.id === resposta.mais);
-    const menos = questao?.opcoes.find((item) => item.id === resposta.menos);
-    if (!questao || !mais || !menos || mais.id === menos.id) {
-      throw new Error(`Resposta inválida na etapa ${resposta.questao}.`);
-    }
-    adaptado[mais.fatorMais] += mais.pesoMais;
-    natural[menos.fatorMenos] += menos.pesoMenos;
-  });
-
-  // A base original deverá fornecer valores já normalizados de 0 a 100.
-  const validar = (pontos: PontuacaoDisc) => {
-    Object.values(pontos).forEach((valor) => {
-      if (valor < 0 || valor > 100) throw new Error("A tabela DISC gerou um valor fora da faixa de 0 a 100.");
-    });
-  };
-  validar(natural);
-  validar(adaptado);
-
-  const ordem = (Object.keys(natural) as FatorDisc[]).sort((a, b) => natural[b] - natural[a]);
-  const predominante = ordem[0];
-  const secundario = ordem[1];
-  if (!predominante || !secundario) throw new Error("Não foi possível identificar a predominância.");
-
+export function montarResultado(natural: PontuacaoDisc, adaptado: PontuacaoDisc): ResultadoDisc {
+  const ordem = (["D", "I", "S", "C"] as FatorDisc[]).sort((a, b) => natural[b] - natural[a]);
   return {
-    natural,
-    adaptado,
-    diferencas: {
-      D: Math.abs(natural.D - adaptado.D),
-      I: Math.abs(natural.I - adaptado.I),
-      S: Math.abs(natural.S - adaptado.S),
-      C: Math.abs(natural.C - adaptado.C),
-    },
-    predominante,
-    secundario,
+    natural, adaptado,
+    diferencas: { D: adaptado.D - natural.D, I: adaptado.I - natural.I, S: adaptado.S - natural.S, C: adaptado.C - natural.C },
+    predominante: ordem[0]!, secundario: ordem[1]!,
   };
+}
+
+/** Distorção: distância ≥ 20 em algum fator ou fator mais alto diferente entre natural e adaptado. */
+export function temDistorcao(r: ResultadoDisc) {
+  const topo = (p: PontuacaoDisc) => (["D", "I", "S", "C"] as FatorDisc[]).sort((a, b) => p[b] - p[a])[0];
+  return (["D", "I", "S", "C"] as FatorDisc[]).some((f) => Math.abs(r.adaptado[f] - r.natural[f]) >= 20) || topo(r.natural) !== topo(r.adaptado);
+}
+
+export function calcularDisc(respostas: RespostaDisc[]): ResultadoDisc {
+  if (respostas.length !== TOTAL_ETAPAS_DISC) throw new Error("O teste precisa ter 24 respostas completas.");
+  const { natural, adaptado } = calcularPerfis(
+    respostas.map((r) => ({ bloco: r.questao, mais: r.mais as Letra, menos: r.menos as Letra })),
+  );
+  return montarResultado(natural, adaptado);
 }
 
 const STORAGE_KEY = "mentoria-disc-v1";

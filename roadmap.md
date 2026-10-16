@@ -20,3 +20,6 @@
 - [x] Configurar a conta toledofb@hotmail.com como administrador com acesso a todas as funções e verificar o login (painel, agenda, clientes, CRM, DISC, método e relatórios).
 
 - [x] Importar laudo DISC em PDF (leitura por IA, conferência do mentor) ou CSV/JSON de outro sistema
+
+- [x] Teste DISC oficial (24 grupos, tabelas do guia) aplicado pelo mentor ou enviado por link ao cliente; Leitura de Perfil e Dossiê por IA
+- [ ] Guardar histórico DISC no banco (hoje fica no navegador do mentor; os testes por link já ficam no banco)

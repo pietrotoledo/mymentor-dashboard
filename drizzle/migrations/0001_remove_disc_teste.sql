@@ -1,0 +1,1 @@
+delete from public.disc_convites where token = 'f8add0760a39c9909df9d7bd2515bec212b9ea55a6d68ac29969e3372346d5eb';
