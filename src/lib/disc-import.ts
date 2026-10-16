@@ -1,6 +1,6 @@
 // Leitura de arquivos exportados por outros sistemas (CSV ou JSON). Só copia valores; nunca calcula.
 export interface DadosImportados {
-  origem?: string; data?: string; predominante?: string; secundario?: string;
+  origem?: string | undefined; data?: string | undefined; predominante?: string | undefined; secundario?: string | undefined;
   natural: Partial<Record<"D" | "I" | "S" | "C", number>>;
   adaptado: Partial<Record<"D" | "I" | "S" | "C", number>>;
 }
@@ -14,13 +14,13 @@ const num = (v: unknown) => {
 function deObjeto(o: Record<string, unknown>): DadosImportados {
   const norm: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(o)) norm[k.toLowerCase().replace(/[\s.-]+/g, "_")] = v;
-  const nat = (norm.natural ?? {}) as Record<string, unknown>;
-  const adp = (norm.adaptado ?? norm.adapted ?? {}) as Record<string, unknown>;
+  const nat = (norm["natural"] ?? {}) as Record<string, unknown>;
+  const adp = (norm["adaptado"] ?? norm["adapted"] ?? {}) as Record<string, unknown>;
   const r: DadosImportados = {
-    origem: norm.origem ? String(norm.origem) : undefined,
-    data: norm.data ? String(norm.data).slice(0, 10) : undefined,
-    predominante: norm.predominante ? String(norm.predominante).toUpperCase() : undefined,
-    secundario: norm.secundario ? String(norm.secundario).toUpperCase() : undefined,
+    origem: norm["origem"] ? String(norm["origem"]) : undefined,
+    data: norm["data"] ? String(norm["data"]).slice(0, 10) : undefined,
+    predominante: norm["predominante"] ? String(norm["predominante"]).toUpperCase() : undefined,
+    secundario: norm["secundario"] ? String(norm["secundario"]).toUpperCase() : undefined,
     natural: {}, adaptado: {},
   };
   for (const f of FAT) {

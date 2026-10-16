@@ -45,7 +45,7 @@ export const extrairLaudoDisc = createServerFn({ method: "POST" })
     const { data: role } = await context.supabase
       .from("user_roles").select("role").eq("user_id", context.userId).eq("role", "admin").maybeSingle();
     if (role?.role !== "admin") throw new Error("Apenas o mentor pode importar laudos.");
-    const key = process.env.LOVABLE_API_KEY;
+    const key = process.env["LOVABLE_API_KEY"];
     if (!key) throw new Error("Leitura de PDF não configurada.");
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
