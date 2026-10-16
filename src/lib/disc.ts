@@ -1,3 +1,4 @@
+import { GRUPOS, calcularPerfis, type Letra } from "./disc-motor";
 export type FatorDisc = "D" | "I" | "S" | "C";
 
 export interface OpcaoDisc {
@@ -47,7 +48,6 @@ export interface AnaliseDisc {
   origem?: string;
 }
 
-import { GRUPOS, calcularPerfis, type Letra } from "./disc-motor";
 
 // Questionário oficial Crescimento de Verdade (24 grupos, opções A–D).
 export const QUESTOES_DISC: QuestaoDisc[] = GRUPOS.map((textos, i) => ({
