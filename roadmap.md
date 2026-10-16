@@ -18,3 +18,5 @@
 - [ ] Permitir o registro manual de um resultado DISC validado e gerar recomendações personalizadas de mentoria com Lovable AI.
 - [ ] Criar acesso individual do cliente por CPF e senha, com ativação segura e portal restrito ao projeto e trajetória do próprio cliente.
 - [x] Configurar a conta toledofb@hotmail.com como administrador com acesso a todas as funções e verificar o login (painel, agenda, clientes, CRM, DISC, método e relatórios).
+
+- [x] Importar laudo DISC em PDF (leitura por IA, conferência do mentor) ou CSV/JSON de outro sistema
