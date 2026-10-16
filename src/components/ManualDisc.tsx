@@ -80,20 +80,20 @@ export function ManualDisc({ clienteId, onSave }: { clienteId: string; onSave: (
       toast.success("Resultado registrado no histórico do cliente.");
     } catch { setErro("Não foi possível salvar no navegador. Verifique o espaço disponível e tente novamente."); }
   }
-  return <details ref={detailsRef} className="mt-6 rounded-lg border border-border bg-card p-5">
+  return <>    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-primary/40 bg-primary/5 p-5">
+        <div><p className="font-display text-lg font-semibold">Enviar teste DISC feito em outro local</p>
+        <p className="mt-1 text-xs text-muted-foreground">PDF do laudo, ou arquivo CSV/JSON exportado de outro sistema. Os campos são preenchidos para você conferir e salvar.</p></div>
+        <label className={`mt-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 ${lendo || !clienteId ? "pointer-events-none opacity-60" : ""}`}>
+          {lendo ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}
+          {lendo ? "Lendo laudo…" : "Enviar laudo (PDF ou sistema)"}
+          <input type="file" accept=".pdf,.csv,.json,application/pdf" className="sr-only" onChange={importar} disabled={lendo || !clienteId} />
+        </label>
+        <div className="w-full">{!clienteId && <p className="mt-2 text-xs text-muted-foreground">Selecione o cliente primeiro.</p>}
+        {aviso && <p className="mt-2 text-xs text-primary">{aviso}</p>}</div>
+      </div>
+  <details ref={detailsRef} className="mt-6 rounded-lg border border-border bg-card p-5">
     <summary className="cursor-pointer font-semibold">Registrar ou importar resultado DISC (PDF ou outro sistema)</summary>
     <p className="mt-3 text-sm text-muted-foreground">Transcreva os valores e a classificação do laudo original. Os registros desta versão ficam neste navegador.</p>
-    <div className="mt-4 rounded-md border border-dashed border-border bg-secondary/30 p-4">
-      <p className="text-sm font-medium">Importar laudo já realizado</p>
-      <p className="mt-1 text-xs text-muted-foreground">PDF do laudo, ou arquivo CSV/JSON exportado de outro sistema. Os campos são preenchidos para você conferir e salvar.</p>
-      <label className={`mt-3 inline-flex cursor-pointer items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm ${lendo || !clienteId ? "pointer-events-none opacity-60" : ""}`}>
-        {lendo ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}
-        {lendo ? "Lendo laudo…" : "Escolher arquivo"}
-        <input type="file" accept=".pdf,.csv,.json,application/pdf" className="sr-only" onChange={importar} disabled={lendo || !clienteId} />
-      </label>
-      {!clienteId && <p className="mt-2 text-xs text-muted-foreground">Selecione o cliente primeiro.</p>}
-      {aviso && <p className="mt-2 text-xs text-primary">{aviso}</p>}
-    </div>
     <form ref={formRef} onSubmit={salvar} className="mt-5 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm">Origem ou referência do laudo<input name="origem" required maxLength={200} className="mt-1 w-full rounded-md border border-input bg-background p-2" placeholder="Fornecedor e identificação da avaliação" /></label>
@@ -107,5 +107,5 @@ export function ManualDisc({ clienteId, onSave }: { clienteId: string; onSave: (
       {erro && <p role="alert" className="text-sm text-destructive">{erro}</p>}
       <Button type="submit" disabled={!clienteId}>Salvar resultado</Button>
     </form>
-  </details>;
+  </details></>;
 }
