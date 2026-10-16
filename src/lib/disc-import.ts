@@ -24,8 +24,10 @@ function deObjeto(o: Record<string, unknown>): DadosImportados {
     natural: {}, adaptado: {},
   };
   for (const f of FAT) {
-    r.natural[f] = num(typeof nat === "object" ? nat[f] ?? nat[f.toLowerCase()] : undefined) ?? num(norm[`natural_${f.toLowerCase()}`]);
-    r.adaptado[f] = num(typeof adp === "object" ? adp[f] ?? adp[f.toLowerCase()] : undefined) ?? num(norm[`adaptado_${f.toLowerCase()}`]);
+    const n = num(nat[f] ?? nat[f.toLowerCase()]) ?? num(norm[`natural_${f.toLowerCase()}`]);
+    const a = num(adp[f] ?? adp[f.toLowerCase()]) ?? num(norm[`adaptado_${f.toLowerCase()}`]);
+    if (n !== undefined) r.natural[f] = n;
+    if (a !== undefined) r.adaptado[f] = a;
   }
   return r;
 }
@@ -36,8 +38,9 @@ export function lerArquivoSistema(texto: string, nome: string): DadosImportados 
     return deObjeto(Array.isArray(j) ? j[0] : j.resultado ? { ...j, ...j.resultado } : j);
   }
   const linhas = texto.trim().split(/\r?\n/);
-  const sep = linhas[0].includes(";") ? ";" : ",";
-  const cab = linhas[0].split(sep).map((c) => c.trim());
+  const primeira = linhas[0] ?? "";
+  const sep = primeira.includes(";") ? ";" : ",";
+  const cab = primeira.split(sep).map((c) => c.trim());
   const val = (linhas[1] ?? "").split(sep);
   if (cab.length < 2 || !val.length) throw new Error("CSV sem dados.");
   return deObjeto(Object.fromEntries(cab.map((c, i) => [c, val[i]?.trim()])));
