@@ -30,7 +30,7 @@ export function ManualDisc({ clienteId, onSave }: { clienteId: string; onSave: (
     if (!file) return;
     setErro(""); setAviso("");
     if (file.size > 10 * 1024 * 1024) { setErro("Arquivo maior que 10 MB."); return; }
-    setLendo(true);
+    setLendo(true); if (detailsRef.current) detailsRef.current.open = true;
     try {
       if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
         const bytes = new Uint8Array(await file.arrayBuffer());
