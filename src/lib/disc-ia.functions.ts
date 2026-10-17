@@ -96,7 +96,21 @@ export const gerarTextoDisc = createServerFn({ method: "POST" })
     if (!key) throw new Error("IA não configurada.");
 
     const { natural, adaptado } = data;
-    const usuario = data.tipo === "leitura"
+    const usuario = data.tipo === "plano"
+      ? `Quem: ${data.nome}${data.empresa ? `, da empresa ${data.empresa}` : ""}.
+Objetivo na mentoria: ${data.objetivo || "—"}
+
+Resultados DISC:
+- Essência (natural, espontâneo): ${linha(natural)}
+- Postura (adaptado ao ambiente de trabalho): ${linha(adaptado)}
+- Distâncias por fator:
+${distancias(natural, adaptado)}
+
+Observação do consultor:
+${data.observacao || "Sem observação registrada."}
+
+Monte um plano de ação de 8 a 12 semanas para este mentorado mudar o comportamento ou estado atual que mais limita o resultado dele, com base no DISC. Devolva somente um JSON com as chaves: foco_central, semanas_1_4, semanas_5_8, semanas_9_12, rituais_semanais, sinais_de_progresso, riscos. Ações práticas, específicas e mensuráveis, adequadas ao perfil — nada genérico.`
+      : data.tipo === "leitura"
       ? `Quem: ${data.nome}${data.empresa ? `, da empresa ${data.empresa}` : ""}.
 Função: é sócio(a) ou dono(a).
 
