@@ -48,7 +48,7 @@ export function DiscPlanoCompartilhar({ clienteId, nome, email, planoId, versao 
     <div className="mt-4 max-w-lg space-y-3">
       <Label htmlFor="email-plano-disc">E-mail de {nome}</Label>
       <Input id="email-plano-disc" type="email" value={destinatario} onChange={e => { setDestinatario(e.target.value); setConfirmado(false); }} />
-      <div className="flex items-start gap-2"><Checkbox id="aprovar-plano-disc" checked={confirmado} onCheckedChange={v => setConfirmado(v === true)} /><Label htmlFor="aprovar-plano-disc" className="text-sm leading-relaxed">Revisei e aprovo a versão {versao} e confirmo que este e-mail pertence ao mentorado.</Label></div>
+      <div className="flex items-start gap-2"><Checkbox id="aprovar-plano-disc" className="mt-1 size-4 shrink-0" checked={confirmado} onCheckedChange={v => setConfirmado(v === true)} /><Label htmlFor="aprovar-plano-disc" className="text-sm leading-relaxed">Revisei e aprovo a versão {versao} e confirmo que este e-mail pertence ao mentorado.</Label></div>
       <p className="flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="h-4 w-4 shrink-0" />Link individual com validade de 30 dias; exibe somente a versão mais recente aprovada.</p>
       <div className="flex flex-wrap gap-2"><Button disabled={ocupado || !confirmado || !destinatario} onClick={() => void compartilhar()}>{ocupado ? <Loader2 className="animate-spin" /> : <Mail />}Aprovar e enviar por e-mail</Button>
       {acesso && !acesso.revoked && <Button variant="outline" disabled={ocupado} onClick={() => void cancelar()}><Ban />Revogar acesso</Button>}</div>
