@@ -87,15 +87,15 @@ function DiscPage() {
   });
   const atualizar = (id: string, campos: Partial<AnaliseDisc>) => gravar(analises.map((i) => (i.id === id ? { ...i, ...campos } : i)));
 
-  async function gerarTexto(tipo: "leitura" | "dossie", a: AnaliseDisc) {
+  async function gerarTexto(tipo: "leitura" | "dossie" | "plano", a: AnaliseDisc) {
     setGerando(tipo);
     try {
       const r = await gerar({ data: {
         tipo, nome: cliente?.nome ?? "", empresa: cliente?.empresa ?? "", objetivo: cliente?.objetivo ?? "",
         observacao: a.leituraConsultor, natural: a.resultado.natural, adaptado: a.resultado.adaptado,
       } });
-      atualizar(a.id, tipo === "leitura" ? { relatorio: r.json } : { dossie: r.json });
-      toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : "Dossiê Comportamental gerado.");
+      atualizar(a.id, tipo === "leitura" ? { relatorio: r.json } : tipo === "plano" ? { plano: r.json } : { dossie: r.json });
+      toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : tipo === "plano" ? "Plano de ação gerado." : "Dossiê Comportamental gerado.");
     } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao gerar."); }
     finally { setGerando(""); }
   }

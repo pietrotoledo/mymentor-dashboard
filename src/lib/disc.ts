@@ -45,6 +45,7 @@ export interface AnaliseDisc {
   leituraConsultor: string;
   relatorio?: string;
   dossie?: string;
+  plano?: string;
   origem?: string;
 }
 
