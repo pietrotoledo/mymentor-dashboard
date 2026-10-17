@@ -28,7 +28,7 @@ export const gerarDiscAnalisePlano = createServerFn({ method: "POST" }).middlewa
 export const retomarDiscIA = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { autorizarDisc } = await import("./disc-workspace.server"); await autorizarDisc(context.supabase, context.userId);
   const { data: rows } = await context.supabase.from("disc_registros").select("id,conteudo").eq("owner_id", context.userId).eq("tipo", "controle_ia");
-  if (rows?.some(r => (r.conteudo as Record<string, unknown>).status === 403 && !["credit_limit_reached", "workspace_ai_disabled"].includes(String((r.conteudo as Record<string, unknown>).type)))) throw new Error("O acesso ao provedor precisa ser regularizado antes de retomar. Não haverá novas tentativas automáticas.");
+  if (rows?.some(r => (r.conteudo as Record<string, unknown>)["status"] === 403 && !["credit_limit_reached", "workspace_ai_disabled"].includes(String((r.conteudo as Record<string, unknown>)["type"])))) throw new Error("O acesso ao provedor precisa ser regularizado antes de retomar. Não haverá novas tentativas automáticas.");
   const { error } = await context.supabase.from("disc_registros").update({ conteudo: { pausado: false } }).eq("owner_id", context.userId).eq("tipo", "controle_ia");
   if (error) throw new Error("Não foi possível retomar."); return { ok: true };
 });

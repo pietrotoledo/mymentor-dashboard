@@ -25,10 +25,10 @@ export const salvarDiscRegistro = createServerFn({ method: "POST" }).middleware(
     }
     validarConteudoDisc(data.tipo, data.conteudo, antigo?.conteudo as Record<string, unknown> | undefined);
     if (data.tipo === "analise" && !antigo) throw new Error("Gere a análise a partir de uma avaliação conferida.");
-    if (data.tipo === "plano" && data.conteudo.status === "aprovado" && !(data.conteudo.acoes as Array<Record<string, unknown>>)?.every(a => a.objetivo && a.comportamento && a.indicador && a.prazo && a.responsavel && a.revisao)) throw new Error("Complete objetivos, práticas, indicadores, responsáveis, prazos e revisões antes de aprovar.");
+    if (data.tipo === "plano" && data.conteudo["status"] === "aprovado" && !(data.conteudo["acoes"] as Array<Record<string, unknown>>)?.every(a => a["objetivo"] && a["comportamento"] && a["indicador"] && a["prazo"] && a["responsavel"] && a["revisao"])) throw new Error("Complete objetivos, práticas, indicadores, responsáveis, prazos e revisões antes de aprovar.");
     const row = { id: data.id, owner_id: context.userId, cliente_id: data.clienteId, parent_id: data.parentId, tipo: data.tipo, conteudo: data.conteudo as Json };
     const q = antigo
-      ? context.supabase.from("disc_registros").update({ conteudo: row.conteudo }).eq("id", data.id).eq("owner_id", context.userId).eq("revisao", data.revisao ?? antigo.revisao)
+      ? context.supabase.from("disc_registros").update({ conteudo: row.conteudo }).eq("id", data.id).eq("owner_id", context.userId).eq("revisao", data["revisao"] ?? antigo.revisao)
       : context.supabase.from("disc_registros").insert(row);
     const { data: salvo, error } = await q.select("*").single();
     if (error || !salvo) throw new Error("Não foi possível salvar; recarregue caso outra edição esteja aberta.");
@@ -49,7 +49,7 @@ export const excluirDiscRegistro = createServerFn({ method: "POST" }).middleware
     const { error } = await context.supabase.from("disc_registros").delete().in("id", filhos.map(f => f.id)).eq("owner_id", context.userId);
     if (error) throw new Error("Não foi possível excluir os registros vinculados.");
   }
-  const arquivo = (r.conteudo as Record<string, unknown>).arquivo;
+  const arquivo = (r.conteudo as Record<string, unknown>)["arquivo"];
   if (typeof arquivo === "string" && arquivo.startsWith(`${context.userId}/`)) {
     const { error } = await context.supabase.storage.from("disc-documentos").remove([arquivo]);
     if (error) throw new Error("Não foi possível excluir o arquivo privado.");
