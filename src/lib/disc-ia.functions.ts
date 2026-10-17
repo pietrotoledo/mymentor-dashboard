@@ -154,7 +154,7 @@ Escreva o Dossiê Comportamental completo, com a maior profundidade possível.`;
         store: false,
         reasoning: { effort: data.tipo === "dossie" ? "medium" : "low" },
         instructions: data.tipo === "leitura" ? SISTEMA_LEITURA : SISTEMA_DOSSIE,
-        text: { format: { type: "json_schema", name: data.tipo === "leitura" ? "leitura_perfil" : "entregar_dossie", strict: true, schema: data.tipo === "leitura" ? SCHEMA_LEITURA : SCHEMA_DOSSIE } },
+        text: { format: { type: "json_schema", name: data.tipo === "leitura" ? "leitura_perfil" : data.tipo === "plano" ? "plano_acao" : "entregar_dossie", strict: true, schema: data.tipo === "leitura" ? SCHEMA_LEITURA : data.tipo === "plano" ? SCHEMA_PLANO : SCHEMA_DOSSIE } },
         input: [{ role: "user", content: [{ type: "input_text", text: usuario }] }],
       }),
     });
