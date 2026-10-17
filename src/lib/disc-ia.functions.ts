@@ -49,8 +49,22 @@ Regras:
 - Arquétipos, eneagrama e instintos entram só como apoio, quando existirem. O centro do documento é o DISC.
 - Campos de texto com pelo menos 3 parágrafos, salvo quando o campo pedir algo curto.`;
 
+const SCHEMA_PLANO = {
+  type: "object", additionalProperties: false,
+  required: ["foco_central", "semanas_1_4", "semanas_5_8", "semanas_9_12", "rituais_semanais", "sinais_de_progresso", "riscos"],
+  properties: {
+    foco_central: { type: "string", description: "O comportamento ou estado atual que precisa mudar, em 1 parágrafo" },
+    semanas_1_4: { type: "array", items: str, description: "4 a 6 ações concretas para as primeiras 4 semanas" },
+    semanas_5_8: { type: "array", items: str, description: "4 a 6 ações concretas para as semanas 5 a 8" },
+    semanas_9_12: { type: "array", items: str, description: "3 a 5 ações de consolidação para as semanas 9 a 12" },
+    rituais_semanais: { type: "array", items: str, description: "3 a 5 práticas semanais fixas para sustentar a mudança" },
+    sinais_de_progresso: { type: "array", items: str, description: "3 a 5 evidências observáveis de que o comportamento está mudando" },
+    riscos: { type: "array", items: str, description: "2 a 4 situações em que o perfil tende a recair e como o mentor deve intervir" },
+  },
+};
+
 interface Entrada {
-  tipo: "leitura" | "dossie";
+  tipo: "leitura" | "dossie" | "plano";
   nome: string; empresa: string; objetivo: string; observacao: string;
   natural: Perfil; adaptado: Perfil;
 }
