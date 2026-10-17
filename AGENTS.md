@@ -13,3 +13,6 @@
 - Password fields use the shared PasswordInput control so visibility toggles remain accessible and consistent across sign-in, registration and password recovery.
 - DISC scoring lives only in src/lib/disc-motor.ts, copied verbatim from the mentor's official guide; AI receives finished numbers and never scores.
 - Client DISC links use a random 64-hex token as the sole credential; public server functions validate it and use the admin client only for that row.
+- DISC workspace stores owner-scoped JSON records with append-only revisions in Lovable Cloud; legacy browser data is imported only explicitly to avoid silently persisting sample clients.
+- DISC instruments select a supported deterministic scoring engine and snapshot their authorized configuration into each assessment; editing metadata must never change the scoring tables.
+- DISC AI and document extraction use server-only Responses SDK helpers; reviewed original data is separate from generated interpretations and action plans.
