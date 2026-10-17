@@ -9,6 +9,7 @@
 - [x] "Esqueci minha senha" com a tela `/reset-password` para escolher a senha nova.
 
 ## Pendente
+- [ ] Enviar plano aprovado ao mentorado por e-mail com link seguro para a versão atual.
 - [ ] Ampliar DISC: avaliações e arquivos privados na nuvem, instrumento autorizado, aplicação com consentimento e links com validade, importação conferida sem conversão de escalas, análises revisadas, devolutiva, planos 30/60 dias editáveis, acompanhamento, histórico e PDF.
 - [ ] Migrar os dados (hoje salvos apenas no navegador) para o banco — precisa confirmar antes: os registros de hoje são simulações de demonstração ou dados reais que não podem ser perdidos?
 - [ ] Substituir os textos provisórios da landing pelo conteúdo real: biografia e os números "20+/5/100%". O e-mail de contato já foi confirmado.
