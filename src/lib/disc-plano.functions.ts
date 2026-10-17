@@ -1,11 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Json } from "@/integrations/supabase/types";
 
 const txt = (v: unknown, max: number) => String(v ?? "").slice(0, max);
 
 interface SalvarPlano {
   clienteId: string;
-  analiseId?: string;
+  analiseId: string;
   plano: Record<string, unknown>;
 }
 
