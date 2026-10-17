@@ -118,9 +118,46 @@ export type Database = {
         }
         Relationships: []
       }
+      disc_plano_acessos: {
+        Row: {
+          cliente_id: string
+          created_at: string
+          destinatario: string
+          expires_at: string
+          id: string
+          nome: string
+          owner_id: string
+          revoked: boolean
+          token: string
+        }
+        Insert: {
+          cliente_id: string
+          created_at?: string
+          destinatario: string
+          expires_at: string
+          id?: string
+          nome: string
+          owner_id?: string
+          revoked?: boolean
+          token: string
+        }
+        Update: {
+          cliente_id?: string
+          created_at?: string
+          destinatario?: string
+          expires_at?: string
+          id?: string
+          nome?: string
+          owner_id?: string
+          revoked?: boolean
+          token?: string
+        }
+        Relationships: []
+      }
       disc_planos: {
         Row: {
           analise_id: string | null
+          aprovado_em: string | null
           cliente_id: string
           created_at: string
           id: string
@@ -130,6 +167,7 @@ export type Database = {
         }
         Insert: {
           analise_id?: string | null
+          aprovado_em?: string | null
           cliente_id: string
           created_at?: string
           id?: string
@@ -139,6 +177,7 @@ export type Database = {
         }
         Update: {
           analise_id?: string | null
+          aprovado_em?: string | null
           cliente_id?: string
           created_at?: string
           id?: string
