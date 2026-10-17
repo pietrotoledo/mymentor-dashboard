@@ -108,7 +108,17 @@ function DiscPage() {
         observacao: a.leituraConsultor, natural: a.resultado.natural, adaptado: a.resultado.adaptado,
       } });
       atualizar(a.id, tipo === "leitura" ? { relatorio: r.json } : tipo === "plano" ? { plano: r.json } : { dossie: r.json });
-      toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : tipo === "plano" ? "Plano de ação gerado." : "Dossiê Comportamental gerado.");
+      if (tipo === "plano" && a.clienteId) {
+        try {
+          const salvo = await salvarPlano({ data: { clienteId: a.clienteId, analiseId: a.id, plano: JSON.parse(r.json) as Record<string, unknown> } });
+          const lista = await listarPlanos({ data: { clienteId: a.clienteId } });
+          setPlanosNuvem(lista.planos as typeof planosNuvem);
+          setVersaoPlano(salvo.versao);
+          toast.success(`Plano de ação gerado e salvo na nuvem (versão ${salvo.versao}).`);
+        } catch { toast.error("Plano gerado, mas não foi possível salvar na nuvem."); }
+      } else {
+        toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : "Dossiê Comportamental gerado.");
+      }
     } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao gerar."); }
     finally { setGerando(""); }
   }
