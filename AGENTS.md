@@ -17,3 +17,4 @@
 - DISC instruments select a supported deterministic scoring engine and snapshot their authorized configuration into each assessment; editing metadata must never change the scoring tables.
 - DISC AI and document extraction use server-only Responses SDK helpers; reviewed original data is separate from generated interpretations and action plans.
 - App emails use the managed sendTemplateEmail helper from feature-specific server code; no email queues or generic send endpoints, to keep recipients and triggers scoped.
+- DISC plan sharing uses a separate expiring, revocable capability scoped to owner and client; public reads project only the latest approved cloud plan, never assessment tokens or draft content. Sender verification snapshots display their check time; only the managed email API decides whether sending is allowed.
