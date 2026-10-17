@@ -62,7 +62,7 @@ function DiscPage() {
   const gerar = useServerFn(gerarTextoDisc);
   const [analises, setAnalises] = useState<AnaliseDisc[]>([]);
   const [leitura, setLeitura] = useState("");
-  const [gerando, setGerando] = useState<"" | "leitura" | "dossie">("");
+  const [gerando, setGerando] = useState<"" | "leitura" | "dossie" | "plano">("");
   const [aba, setAba] = useState("resultado");
 
   useEffect(() => { setAnalises(lerAnalisesDisc()); }, []);
@@ -132,7 +132,40 @@ function DiscPage() {
           <TabsTrigger value="consultor"><BrainCircuit className="mr-2 h-4 w-4" />Leituras</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="teste" className="mt-4">
+        <TabsContent value="teste" className="mt-4 space-y-4">
+          {atual && (() => {
+            const plano = parse(atual.plano);
+            const rotulos: Record<string, string> = {
+              foco_central: "Foco central", semanas_1_4: "Semanas 1 a 4", semanas_5_8: "Semanas 5 a 8",
+              semanas_9_12: "Semanas 9 a 12", rituais_semanais: "Rituais semanais",
+              sinais_de_progresso: "Sinais de progresso", riscos: "Riscos de recaída",
+            };
+            return (
+              <Card className="border-border/70 shadow-[var(--shadow-soft)]"><CardContent className="p-5 md:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="font-display text-lg font-semibold">Plano de ação — próximas 8 a 12 semanas</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">O que {cliente?.nome ?? "o mentorado"} precisa fazer para mudar o comportamento ou estado atual, com base no DISC.</p>
+                  </div>
+                  <Button variant={plano ? "outline" : "default"} disabled={!!gerando} onClick={() => void gerarTexto("plano", atual)}>
+                    {gerando === "plano" ? <><Loader2 className="animate-spin" /> Gerando…</> : plano ? "Gerar de novo" : "Gerar plano de ação"}
+                  </Button>
+                </div>
+                {plano && (
+                  <div className="mt-5 space-y-4 text-sm leading-relaxed">
+                    {Object.entries(plano).map(([k, v]) => (
+                      <div key={k}>
+                        <p className="font-semibold">{rotulos[k] ?? k.replace(/_/g, " ")}</p>
+                        {Array.isArray(v)
+                          ? <ul className="mt-1 list-disc pl-5">{v.map((i, n) => <li key={n}>{String(i)}</li>)}</ul>
+                          : <p className="mt-1 whitespace-pre-wrap text-muted-foreground">{String(v)}</p>}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent></Card>
+            );
+          })()}
           <Card className="border-border/70 shadow-[var(--shadow-soft)]"><CardContent className="p-5 md:p-7">
             {!cliente ? <p className="text-sm text-muted-foreground">Selecione o cliente para aplicar o teste em reunião.</p> : (
               <DiscQuestionario key={clienteId} textoFinal="Salvar resultado" onConcluir={(respostas) => {
