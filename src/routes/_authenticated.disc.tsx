@@ -20,6 +20,7 @@ import {
   type AnaliseDisc,
 } from "@/lib/disc";
 import { gerarTextoDisc } from "@/lib/disc-ia.functions";
+import { listarPlanosDisc, salvarPlanoDisc } from "@/lib/disc-plano.functions";
 import { useMentoria } from "@/lib/mentoria-store";
 
 export const Route = createFileRoute("/_authenticated/disc")({
@@ -60,12 +61,24 @@ function DiscPage() {
   const { cliente: clienteId = "" } = Route.useSearch();
   const navigate = useNavigate();
   const gerar = useServerFn(gerarTextoDisc);
+  const salvarPlano = useServerFn(salvarPlanoDisc);
+  const listarPlanos = useServerFn(listarPlanosDisc);
   const [analises, setAnalises] = useState<AnaliseDisc[]>([]);
   const [leitura, setLeitura] = useState("");
   const [gerando, setGerando] = useState<"" | "leitura" | "dossie" | "plano">("");
   const [aba, setAba] = useState("resultado");
+  const [planosNuvem, setPlanosNuvem] = useState<Array<{ id: string; versao: number; plano: Record<string, unknown>; created_at: string }>>([]);
+  const [versaoPlano, setVersaoPlano] = useState<number | null>(null);
 
   useEffect(() => { setAnalises(lerAnalisesDisc()); }, []);
+
+  useEffect(() => {
+    setPlanosNuvem([]); setVersaoPlano(null);
+    if (!clienteId) return;
+    listarPlanos({ data: { clienteId } })
+      .then((r) => { setPlanosNuvem(r.planos as typeof planosNuvem); setVersaoPlano(r.planos[0]?.versao ?? null); })
+      .catch(() => { /* sem planos na nuvem ainda */ });
+  }, [clienteId]);
 
   const cliente = clientes.find((item) => item.id === clienteId);
   const historico = useMemo(
@@ -95,7 +108,17 @@ function DiscPage() {
         observacao: a.leituraConsultor, natural: a.resultado.natural, adaptado: a.resultado.adaptado,
       } });
       atualizar(a.id, tipo === "leitura" ? { relatorio: r.json } : tipo === "plano" ? { plano: r.json } : { dossie: r.json });
-      toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : tipo === "plano" ? "Plano de ação gerado." : "Dossiê Comportamental gerado.");
+      if (tipo === "plano" && a.clienteId) {
+        try {
+          const salvo = await salvarPlano({ data: { clienteId: a.clienteId, analiseId: a.id, plano: JSON.parse(r.json) as Record<string, unknown> } });
+          const lista = await listarPlanos({ data: { clienteId: a.clienteId } });
+          setPlanosNuvem(lista.planos as typeof planosNuvem);
+          setVersaoPlano(salvo.versao);
+          toast.success(`Plano de ação gerado e salvo na nuvem (versão ${salvo.versao}).`);
+        } catch { toast.error("Plano gerado, mas não foi possível salvar na nuvem."); }
+      } else {
+        toast.success(tipo === "leitura" ? "Leitura de Perfil gerada." : "Dossiê Comportamental gerado.");
+      }
     } catch (e) { toast.error(e instanceof Error ? e.message : "Falha ao gerar."); }
     finally { setGerando(""); }
   }
@@ -134,7 +157,8 @@ function DiscPage() {
 
         <TabsContent value="teste" className="mt-4 space-y-4">
           {atual && (() => {
-            const plano = parse(atual.plano);
+            const versaoSel = planosNuvem.find((p) => p.versao === versaoPlano) ?? planosNuvem[0];
+            const plano = versaoSel ? (versaoSel.plano as Texto) : parse(atual.plano);
             const rotulos: Record<string, string> = {
               foco_central: "Foco central", semanas_1_4: "Semanas 1 a 4", semanas_5_8: "Semanas 5 a 8",
               semanas_9_12: "Semanas 9 a 12", rituais_semanais: "Rituais semanais",
@@ -145,12 +169,22 @@ function DiscPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="font-display text-lg font-semibold">Plano de ação — próximas 8 a 12 semanas</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">O que {cliente?.nome ?? "o mentorado"} precisa fazer para mudar o comportamento ou estado atual, com base no DISC.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">O que {cliente?.nome ?? "o mentorado"} precisa fazer para mudar o comportamento ou estado atual, com base no DISC. Salvo na nuvem, vinculado ao mentorado.</p>
                   </div>
                   <Button variant={plano ? "outline" : "default"} disabled={!!gerando} onClick={() => void gerarTexto("plano", atual)}>
-                    {gerando === "plano" ? <><Loader2 className="animate-spin" /> Gerando…</> : plano ? "Gerar de novo" : "Gerar plano de ação"}
+                    {gerando === "plano" ? <><Loader2 className="animate-spin" /> Gerando…</> : plano ? "Gerar nova versão" : "Gerar plano de ação"}
                   </Button>
                 </div>
+                {planosNuvem.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-muted-foreground">Versões salvas:</span>
+                    {planosNuvem.map((p) => (
+                      <Button key={p.id} size="sm" variant={(versaoSel?.versao ?? versaoPlano) === p.versao ? "default" : "outline"} onClick={() => setVersaoPlano(p.versao)}>
+                        v{p.versao} · {new Date(p.created_at).toLocaleDateString("pt-BR")}
+                      </Button>
+                    ))}
+                  </div>
+                )}
                 {plano && (
                   <div className="mt-5 space-y-4 text-sm leading-relaxed">
                     {Object.entries(plano).map(([k, v]) => (

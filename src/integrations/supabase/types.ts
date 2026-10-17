@@ -80,6 +80,36 @@ export type Database = {
         }
         Relationships: []
       }
+      disc_planos: {
+        Row: {
+          analise_id: string | null
+          cliente_id: string
+          created_at: string
+          id: string
+          owner_id: string
+          plano: Json
+          versao: number
+        }
+        Insert: {
+          analise_id?: string | null
+          cliente_id: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          plano: Json
+          versao?: number
+        }
+        Update: {
+          analise_id?: string | null
+          cliente_id?: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          plano?: Json
+          versao?: number
+        }
+        Relationships: []
+      }
       mentoring_clients: {
         Row: {
           activated_at: string | null
