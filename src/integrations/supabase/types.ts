@@ -38,6 +38,44 @@ export type Database = {
         }
         Relationships: []
       }
+      disc_acessos: {
+        Row: {
+          avaliacao_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          owner_id: string
+          revoked: boolean
+          token: string
+        }
+        Insert: {
+          avaliacao_id: string
+          created_at?: string
+          expires_at: string
+          id?: string
+          owner_id?: string
+          revoked?: boolean
+          token: string
+        }
+        Update: {
+          avaliacao_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          owner_id?: string
+          revoked?: boolean
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "disc_acessos_avaliacao_id_fkey"
+            columns: ["avaliacao_id"]
+            isOneToOne: true
+            referencedRelation: "disc_registros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       disc_convites: {
         Row: {
           cliente_id: string
@@ -109,6 +147,85 @@ export type Database = {
           versao?: number
         }
         Relationships: []
+      }
+      disc_registros: {
+        Row: {
+          cliente_id: string | null
+          conteudo: Json
+          created_at: string
+          id: string
+          owner_id: string
+          parent_id: string | null
+          revisao: number
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          cliente_id?: string | null
+          conteudo?: Json
+          created_at?: string
+          id?: string
+          owner_id?: string
+          parent_id?: string | null
+          revisao?: number
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          cliente_id?: string | null
+          conteudo?: Json
+          created_at?: string
+          id?: string
+          owner_id?: string
+          parent_id?: string | null
+          revisao?: number
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "disc_registros_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "disc_registros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      disc_revisoes: {
+        Row: {
+          conteudo: Json
+          created_at: string
+          id: string
+          owner_id: string
+          registro_id: string
+          revisao: number
+        }
+        Insert: {
+          conteudo: Json
+          created_at?: string
+          id?: string
+          owner_id: string
+          registro_id: string
+          revisao: number
+        }
+        Update: {
+          conteudo?: Json
+          created_at?: string
+          id?: string
+          owner_id?: string
+          registro_id?: string
+          revisao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "disc_revisoes_registro_id_fkey"
+            columns: ["registro_id"]
+            isOneToOne: false
+            referencedRelation: "disc_registros"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       mentoring_clients: {
         Row: {
