@@ -22,6 +22,7 @@ import { Route as AuthenticatedMetodoRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated.painel'
 import { Route as AuthenticatedPropostasRouteImport } from './routes/_authenticated.propostas'
 import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated.relatorios'
+import { Route as PlanoDiscTokenRouteImport } from './routes/plano-disc.$token'
 import { Route as TesteDiscTokenRouteImport } from './routes/teste-disc.$token'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
@@ -89,6 +90,11 @@ const AuthenticatedRelatoriosRoute = AuthenticatedRelatoriosRouteImport.update({
   path: '/relatorios',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const PlanoDiscTokenRoute = PlanoDiscTokenRouteImport.update({
+  id: '/plano-disc/$token',
+  path: '/plano-disc/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TesteDiscTokenRoute = TesteDiscTokenRouteImport.update({
   id: '/teste-disc/$token',
   path: '/teste-disc/$token',
@@ -114,6 +120,7 @@ export interface FileRoutesByFullPath {
   '/painel': typeof AuthenticatedPainelRoute
   '/propostas': typeof AuthenticatedPropostasRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/plano-disc/$token': typeof PlanoDiscTokenRoute
   '/teste-disc/$token': typeof TesteDiscTokenRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/painel': typeof AuthenticatedPainelRoute
   '/propostas': typeof AuthenticatedPropostasRoute
   '/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/plano-disc/$token': typeof PlanoDiscTokenRoute
   '/teste-disc/$token': typeof TesteDiscTokenRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/propostas': typeof AuthenticatedPropostasRoute
   '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/plano-disc/$token': typeof PlanoDiscTokenRoute
   '/teste-disc/$token': typeof TesteDiscTokenRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/painel'
     | '/propostas'
     | '/relatorios'
+    | '/plano-disc/$token'
     | '/teste-disc/$token'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/painel'
     | '/propostas'
     | '/relatorios'
+    | '/plano-disc/$token'
     | '/teste-disc/$token'
     | '/lovable/email/transactional/preview'
   id:
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/_authenticated/painel'
     | '/_authenticated/propostas'
     | '/_authenticated/relatorios'
+    | '/plano-disc/$token'
     | '/teste-disc/$token'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AcessoRoute: typeof AcessoRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  PlanoDiscTokenRoute: typeof PlanoDiscTokenRoute
   TesteDiscTokenRoute: typeof TesteDiscTokenRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRelatoriosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/plano-disc/$token': {
+      id: '/plano-disc/$token'
+      path: '/plano-disc/$token'
+      fullPath: '/plano-disc/$token'
+      preLoaderRoute: typeof PlanoDiscTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/teste-disc/$token': {
       id: '/teste-disc/$token'
       path: '/teste-disc/$token'
@@ -354,6 +374,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AcessoRoute: AcessoRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  PlanoDiscTokenRoute: PlanoDiscTokenRoute,
   TesteDiscTokenRoute: TesteDiscTokenRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

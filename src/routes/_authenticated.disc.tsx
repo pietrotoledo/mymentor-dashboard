@@ -8,6 +8,7 @@ import { ManualDisc } from "@/components/ManualDisc";
 import { DiscQuestionario } from "@/components/DiscQuestionario";
 import { DiscGraficos } from "@/components/DiscGraficos";
 import { DiscConvites } from "@/components/DiscConvites";
+import { DiscPlanoCompartilhar } from "@/components/DiscPlanoCompartilhar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -197,6 +198,7 @@ function DiscPage() {
                     ))}
                   </div>
                 )}
+                {versaoSel && cliente && <DiscPlanoCompartilhar key={`${clienteId}-${versaoSel.id}`} clienteId={clienteId} nome={cliente.nome} email={cliente.email} planoId={versaoSel.id} versao={versaoSel.versao} />}
               </CardContent></Card>
             );
           })()}
