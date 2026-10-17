@@ -14,7 +14,7 @@ export const salvarPlanoDisc = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: SalvarPlano): SalvarPlano => ({
     clienteId: txt(i?.clienteId, 80),
-    analiseId: i?.analiseId ? txt(i.analiseId, 80) : undefined,
+    analiseId: txt(i?.analiseId, 80),
     plano: (i?.plano ?? {}) as Record<string, unknown>,
   }))
   .handler(async ({ data, context }) => {
@@ -31,9 +31,9 @@ export const salvarPlanoDisc = createServerFn({ method: "POST" })
     const { error } = await context.supabase.from("disc_planos").insert({
       owner_id: context.userId,
       cliente_id: data.clienteId,
-      analise_id: data.analiseId ?? null,
+      analise_id: data.analiseId || null,
       versao,
-      plano: data.plano,
+      plano: data.plano as unknown as Json,
     });
     if (error) throw new Error("Não foi possível salvar o plano na nuvem.");
     return { versao };
