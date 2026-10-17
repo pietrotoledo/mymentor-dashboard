@@ -84,7 +84,7 @@ const txt = (v: unknown, max: number) => String(v ?? "").slice(0, max);
 export const gerarTextoDisc = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: Entrada): Entrada => ({
-    tipo: i?.tipo === "dossie" ? "dossie" : "leitura",
+    tipo: i?.tipo === "dossie" ? "dossie" : i?.tipo === "plano" ? "plano" : "leitura",
     nome: txt(i?.nome, 120), empresa: txt(i?.empresa, 120), objetivo: txt(i?.objetivo, 600), observacao: txt(i?.observacao, 4000),
     natural: perfil(i?.natural), adaptado: perfil(i?.adaptado),
   }))
