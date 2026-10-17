@@ -16,3 +16,4 @@
 - DISC workspace stores owner-scoped JSON records with append-only revisions in Lovable Cloud; legacy browser data is imported only explicitly to avoid silently persisting sample clients.
 - DISC instruments select a supported deterministic scoring engine and snapshot their authorized configuration into each assessment; editing metadata must never change the scoring tables.
 - DISC AI and document extraction use server-only Responses SDK helpers; reviewed original data is separate from generated interpretations and action plans.
+- App emails use the managed sendTemplateEmail helper from feature-specific server code; no email queues or generic send endpoints, to keep recipients and triggers scoped.
