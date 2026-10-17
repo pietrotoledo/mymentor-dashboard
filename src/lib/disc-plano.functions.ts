@@ -25,7 +25,7 @@ export const salvarPlanoDisc = createServerFn({ method: "POST" })
 
     const { count } = await context.supabase
       .from("disc_planos").select("id", { count: "exact", head: true })
-      .eq("cliente_id", data.clienteId);
+      .eq("cliente_id", data.clienteId).eq("owner_id", context.userId);
     const versao = (count ?? 0) + 1;
 
     const { error } = await context.supabase.from("disc_planos").insert({
@@ -48,8 +48,9 @@ export const listarPlanosDisc = createServerFn({ method: "POST" })
     if (role?.role !== "admin") throw new Error("Apenas o mentor pode ver os planos.");
     const { data: rows, error } = await context.supabase
       .from("disc_planos")
-      .select("id, cliente_id, analise_id, versao, plano, created_at")
+      .select("id, cliente_id, analise_id, versao, plano, created_at, aprovado_em")
       .eq("cliente_id", data.clienteId)
+      .eq("owner_id", context.userId)
       .order("versao", { ascending: false });
     if (error) throw new Error("Não foi possível carregar os planos.");
     return { planos: rows ?? [] };
