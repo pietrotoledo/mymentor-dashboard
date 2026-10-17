@@ -20,6 +20,7 @@ import {
   type AnaliseDisc,
 } from "@/lib/disc";
 import { gerarTextoDisc } from "@/lib/disc-ia.functions";
+import { listarPlanosDisc, salvarPlanoDisc } from "@/lib/disc-plano.functions";
 import { useMentoria } from "@/lib/mentoria-store";
 
 export const Route = createFileRoute("/_authenticated/disc")({
@@ -60,12 +61,24 @@ function DiscPage() {
   const { cliente: clienteId = "" } = Route.useSearch();
   const navigate = useNavigate();
   const gerar = useServerFn(gerarTextoDisc);
+  const salvarPlano = useServerFn(salvarPlanoDisc);
+  const listarPlanos = useServerFn(listarPlanosDisc);
   const [analises, setAnalises] = useState<AnaliseDisc[]>([]);
   const [leitura, setLeitura] = useState("");
   const [gerando, setGerando] = useState<"" | "leitura" | "dossie" | "plano">("");
   const [aba, setAba] = useState("resultado");
+  const [planosNuvem, setPlanosNuvem] = useState<Array<{ id: string; versao: number; plano: Record<string, unknown>; created_at: string }>>([]);
+  const [versaoPlano, setVersaoPlano] = useState<number | null>(null);
 
   useEffect(() => { setAnalises(lerAnalisesDisc()); }, []);
+
+  useEffect(() => {
+    setPlanosNuvem([]); setVersaoPlano(null);
+    if (!clienteId) return;
+    listarPlanos({ data: { clienteId } })
+      .then((r) => { setPlanosNuvem(r.planos as typeof planosNuvem); setVersaoPlano(r.planos[0]?.versao ?? null); })
+      .catch(() => { /* sem planos na nuvem ainda */ });
+  }, [clienteId]);
 
   const cliente = clientes.find((item) => item.id === clienteId);
   const historico = useMemo(
