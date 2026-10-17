@@ -181,6 +181,39 @@ function DiscPage() {
 
         <TabsContent value="consultor" className="mt-4 space-y-4">
           {!atual ? <p className="text-sm text-muted-foreground">Selecione um cliente com resultado para gerar as leituras.</p> : <>
+            <Card className="border-border/70 shadow-[var(--shadow-soft)]"><CardContent className="p-5 md:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-lg font-semibold">Perfil completo de {cliente?.nome ?? "cliente"}</h2>
+                  <p className="mt-1 text-xs text-muted-foreground">{new Date(atual.data).toLocaleDateString("pt-BR")} · {atual.origem || "Teste DISC"}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant="secondary">Perfil {atual.resultado.predominante}/{atual.resultado.secundario}</Badge>
+                  {temDistorcao(atual.resultado) && <Badge variant="destructive">Distorção comportamental</Badge>}
+                </div>
+              </div>
+              <div className="mt-4"><DiscGraficos natural={atual.resultado.natural} adaptado={atual.resultado.adaptado} /></div>
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {FATORES_DISC.map((f) => {
+                  const d = atual.resultado.adaptado[f.id] - atual.resultado.natural[f.id];
+                  return <div key={f.id} className="rounded-md bg-secondary p-3 text-xs">
+                    <p><strong className="text-sm">{f.id}</strong> · {f.nome}</p>
+                    <p className="mt-1">Essência {Math.round(atual.resultado.natural[f.id])} → Postura {Math.round(atual.resultado.adaptado[f.id])} ({d >= 0 ? "+" : ""}{Math.round(d)})</p>
+                    <p className="text-muted-foreground">{classificarDiferenca(d)}</p>
+                  </div>;
+                })}
+              </div>
+              <div className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+                <div className="rounded-md border border-border/70 p-3">
+                  <p className="font-semibold">Essência (natural)</p>
+                  <p className="mt-1 text-muted-foreground">Fator mais alto: {FATORES_DISC.find((f) => f.id === atual.resultado.predominante)?.nome} ({Math.round(atual.resultado.natural[atual.resultado.predominante])}). É o jeito espontâneo de agir de {cliente?.nome ?? "o cliente"}.</p>
+                </div>
+                <div className="rounded-md border border-border/70 p-3">
+                  <p className="font-semibold">Postura (adaptado)</p>
+                  <p className="mt-1 text-muted-foreground">Como se apresenta hoje no ambiente de trabalho. Distâncias grandes em relação à Essência indicam esforço e desgaste.</p>
+                </div>
+              </div>
+            </CardContent></Card>
             <Card className="border-border/70"><CardContent className="p-5 md:p-7">
               <div className="flex items-start gap-3">
                 <Sparkles className="mt-1 h-5 w-5 text-primary" />
