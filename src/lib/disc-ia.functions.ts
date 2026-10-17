@@ -49,8 +49,22 @@ Regras:
 - Arquétipos, eneagrama e instintos entram só como apoio, quando existirem. O centro do documento é o DISC.
 - Campos de texto com pelo menos 3 parágrafos, salvo quando o campo pedir algo curto.`;
 
+const SCHEMA_PLANO = {
+  type: "object", additionalProperties: false,
+  required: ["foco_central", "semanas_1_4", "semanas_5_8", "semanas_9_12", "rituais_semanais", "sinais_de_progresso", "riscos"],
+  properties: {
+    foco_central: { type: "string", description: "O comportamento ou estado atual que precisa mudar, em 1 parágrafo" },
+    semanas_1_4: { type: "array", items: str, description: "4 a 6 ações concretas para as primeiras 4 semanas" },
+    semanas_5_8: { type: "array", items: str, description: "4 a 6 ações concretas para as semanas 5 a 8" },
+    semanas_9_12: { type: "array", items: str, description: "3 a 5 ações de consolidação para as semanas 9 a 12" },
+    rituais_semanais: { type: "array", items: str, description: "3 a 5 práticas semanais fixas para sustentar a mudança" },
+    sinais_de_progresso: { type: "array", items: str, description: "3 a 5 evidências observáveis de que o comportamento está mudando" },
+    riscos: { type: "array", items: str, description: "2 a 4 situações em que o perfil tende a recair e como o mentor deve intervir" },
+  },
+};
+
 interface Entrada {
-  tipo: "leitura" | "dossie";
+  tipo: "leitura" | "dossie" | "plano";
   nome: string; empresa: string; objetivo: string; observacao: string;
   natural: Perfil; adaptado: Perfil;
 }
@@ -70,7 +84,7 @@ const txt = (v: unknown, max: number) => String(v ?? "").slice(0, max);
 export const gerarTextoDisc = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: Entrada): Entrada => ({
-    tipo: i?.tipo === "dossie" ? "dossie" : "leitura",
+    tipo: i?.tipo === "dossie" ? "dossie" : i?.tipo === "plano" ? "plano" : "leitura",
     nome: txt(i?.nome, 120), empresa: txt(i?.empresa, 120), objetivo: txt(i?.objetivo, 600), observacao: txt(i?.observacao, 4000),
     natural: perfil(i?.natural), adaptado: perfil(i?.adaptado),
   }))
@@ -82,7 +96,21 @@ export const gerarTextoDisc = createServerFn({ method: "POST" })
     if (!key) throw new Error("IA não configurada.");
 
     const { natural, adaptado } = data;
-    const usuario = data.tipo === "leitura"
+    const usuario = data.tipo === "plano"
+      ? `Quem: ${data.nome}${data.empresa ? `, da empresa ${data.empresa}` : ""}.
+Objetivo na mentoria: ${data.objetivo || "—"}
+
+Resultados DISC:
+- Essência (natural, espontâneo): ${linha(natural)}
+- Postura (adaptado ao ambiente de trabalho): ${linha(adaptado)}
+- Distâncias por fator:
+${distancias(natural, adaptado)}
+
+Observação do consultor:
+${data.observacao || "Sem observação registrada."}
+
+Monte um plano de ação de 8 a 12 semanas para este mentorado mudar o comportamento ou estado atual que mais limita o resultado dele, com base no DISC. Devolva somente um JSON com as chaves: foco_central, semanas_1_4, semanas_5_8, semanas_9_12, rituais_semanais, sinais_de_progresso, riscos. Ações práticas, específicas e mensuráveis, adequadas ao perfil — nada genérico.`
+      : data.tipo === "leitura"
       ? `Quem: ${data.nome}${data.empresa ? `, da empresa ${data.empresa}` : ""}.
 Função: é sócio(a) ou dono(a).
 
@@ -126,7 +154,7 @@ Escreva o Dossiê Comportamental completo, com a maior profundidade possível.`;
         store: false,
         reasoning: { effort: data.tipo === "dossie" ? "medium" : "low" },
         instructions: data.tipo === "leitura" ? SISTEMA_LEITURA : SISTEMA_DOSSIE,
-        text: { format: { type: "json_schema", name: data.tipo === "leitura" ? "leitura_perfil" : "entregar_dossie", strict: true, schema: data.tipo === "leitura" ? SCHEMA_LEITURA : SCHEMA_DOSSIE } },
+        text: { format: { type: "json_schema", name: data.tipo === "leitura" ? "leitura_perfil" : data.tipo === "plano" ? "plano_acao" : "entregar_dossie", strict: true, schema: data.tipo === "leitura" ? SCHEMA_LEITURA : data.tipo === "plano" ? SCHEMA_PLANO : SCHEMA_DOSSIE } },
         input: [{ role: "user", content: [{ type: "input_text", text: usuario }] }],
       }),
     });
