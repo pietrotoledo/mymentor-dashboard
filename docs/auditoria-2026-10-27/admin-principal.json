@@ -1,0 +1,886 @@
+{
+  "stats": {
+    "startTime": "2026-10-27T18:21:28.713Z",
+    "duration": 181993.013,
+    "expected": 23,
+    "skipped": 1,
+    "unexpected": 12,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "admin mapear /painel",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/painel",
+          "title": "Painel visual — Mentoria OS",
+          "h1": [
+            "Painel da operação"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /clientes",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/clientes",
+          "title": "Clientes — Crescimento de Verdade",
+          "h1": [
+            "Clientes"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /agenda",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/agenda",
+          "title": "Agenda visual de sessões — Mentoria OS",
+          "h1": [
+            "Agenda"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /crm",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "title": "CRM — Funil de mentorados | Mentoria OS",
+          "h1": [
+            "CRM da mentoria"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [
+            {
+              "tag": "DIV",
+              "class": "flex min-w-max gap-3"
+            },
+            {
+              "tag": "DIV",
+              "class": "w-[270px] shrink-0"
+            },
+            {
+              "tag": "DIV",
+              "class": "mb-2 flex items-center gap-2"
+            },
+            {
+              "tag": "P",
+              "class": "text-sm font-semibold"
+            },
+            {
+              "tag": "DIV",
+              "class": "inline-flex items-center rounded-md border px-2.5 py-0.5 font-semibold transition-colors focus:outli"
+            },
+            {
+              "tag": "DIV",
+              "class": "space-y-2 rounded-xl bg-secondary/40 p-2"
+            },
+            {
+              "tag": "DIV",
+              "class": "rounded-xl border bg-card text-card-foreground shadow border-border/70"
+            },
+            {
+              "tag": "DIV",
+              "class": "p-3"
+            },
+            {
+              "tag": "P",
+              "class": "truncate text-sm font-semibold"
+            },
+            {
+              "tag": "P",
+              "class": "mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground"
+            },
+            {
+              "tag": "P",
+              "class": "mt-1 flex items-center gap-1 truncate text-[11px] text-muted-foreground"
+            },
+            {
+              "tag": "P",
+              "class": "flex items-center gap-1 truncate text-[11px] text-muted-foreground"
+            }
+          ],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /propostas",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/propostas",
+          "title": "Propostas — Crescimento de Verdade",
+          "h1": [
+            "Propostas"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /disc",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/disc",
+          "title": "Análise Comportamental DISC — Mentoria OS",
+          "h1": [
+            "Análise Comportamental DISC"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /metodo",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/metodo",
+          "title": "Método Crescimento de Verdade — Mentoria OS",
+          "h1": [
+            "Crescimento de Verdade"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /relatorios",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/relatorios",
+          "title": "Relatórios — Mentoria OS",
+          "h1": [
+            "Relatórios"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /dados",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/dados",
+          "title": "Conferência dos dados — Crescimento de Verdade",
+          "h1": [
+            "Conferência dos dados"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /clientes",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/clientes",
+          "title": "Clientes — Crescimento de Verdade",
+          "h1": [
+            "Clientes"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": []
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /agenda",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/agenda",
+          "title": "Agenda visual de sessões — Mentoria OS",
+          "h1": [
+            "Agenda"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": []
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /crm",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "title": "CRM — Funil de mentorados | Mentoria OS",
+          "h1": [
+            "CRM da mentoria"
+          ],
+          "overflow": {
+            "viewport": 1440,
+            "width": 1440
+          },
+          "overflowingElements": [],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": []
+        }
+      ]
+    },
+    {
+      "title": "admin busca global encontra filtro sem gravar dados",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": []
+    },
+    {
+      "title": "admin agenda alterna filtros sem gravar",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": []
+    },
+    {
+      "title": "admin conferência de dados faz leitura local",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": []
+    },
+    {
+      "title": "admin navegação móvel fecha menu ao selecionar página",
+      "project": "desktop",
+      "status": "skipped",
+      "metadata": []
+    },
+    {
+      "title": "admin mapear /painel",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/painel",
+          "title": "Painel visual — Mentoria OS",
+          "h1": [
+            "Painel da operação"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /clientes",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/clientes",
+          "title": "Clientes — Crescimento de Verdade",
+          "h1": [
+            "Clientes"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /agenda",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/agenda",
+          "title": "Agenda visual de sessões — Mentoria OS",
+          "h1": [
+            "Agenda"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /crm",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "title": "CRM — Funil de mentorados | Mentoria OS",
+          "h1": [
+            "CRM da mentoria"
+          ],
+          "overflow": {
+            "viewport": 416,
+            "width": 416
+          },
+          "overflowingElements": [
+            {
+              "tag": "DIV",
+              "class": "flex min-w-max gap-3"
+            },
+            {
+              "tag": "DIV",
+              "class": "w-[270px] shrink-0"
+            },
+            {
+              "tag": "DIV",
+              "class": "mb-2 flex items-center gap-2"
+            },
+            {
+              "tag": "DIV",
+              "class": "inline-flex items-center rounded-md border px-2.5 py-0.5 font-semibold transition-colors focus:outli"
+            },
+            {
+              "tag": "DIV",
+              "class": "space-y-2 rounded-xl bg-secondary/40 p-2"
+            },
+            {
+              "tag": "DIV",
+              "class": "rounded-xl border bg-card text-card-foreground shadow border-border/70"
+            },
+            {
+              "tag": "DIV",
+              "class": "p-3"
+            },
+            {
+              "tag": "P",
+              "class": "truncate text-sm font-semibold"
+            },
+            {
+              "tag": "P",
+              "class": "mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground"
+            },
+            {
+              "tag": "P",
+              "class": "mt-1 flex items-center gap-1 truncate text-[11px] text-muted-foreground"
+            },
+            {
+              "tag": "P",
+              "class": "flex items-center gap-1 truncate text-[11px] text-muted-foreground"
+            },
+            {
+              "tag": "P",
+              "class": "mt-2 rounded-md bg-muted/60 p-2 text-[11px] text-muted-foreground"
+            }
+          ],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /propostas",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/propostas",
+          "title": "Propostas — Crescimento de Verdade",
+          "h1": [
+            "Propostas"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /disc",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/disc",
+          "title": "Análise Comportamental DISC — Mentoria OS",
+          "h1": [
+            "Análise Comportamental DISC"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /metodo",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/metodo",
+          "title": "Método Crescimento de Verdade — Mentoria OS",
+          "h1": [
+            "Crescimento de Verdade"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /relatorios",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/relatorios",
+          "title": "Relatórios — Mentoria OS",
+          "h1": [
+            "Relatórios"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin mapear /dados",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/dados",
+          "title": "Conferência dos dados — Crescimento de Verdade",
+          "h1": [
+            "Conferência dos dados"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [],
+          "errors": [],
+          "responses": []
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /clientes",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/clientes",
+          "title": "Clientes — Crescimento de Verdade",
+          "h1": [
+            "Clientes"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [],
+          "brokenImages": [
+            "/marca/logo-simbolo.png"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /agenda",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/agenda",
+          "title": "Agenda visual de sessões — Mentoria OS",
+          "h1": [
+            "Agenda"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": []
+        }
+      ]
+    },
+    {
+      "title": "admin formulário /crm",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "title": "CRM — Funil de mentorados | Mentoria OS",
+          "h1": [
+            "CRM da mentoria"
+          ],
+          "overflow": {
+            "viewport": 412,
+            "width": 412
+          },
+          "overflowingElements": [],
+          "unnamedFields": [
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            },
+            {
+              "tag": "BUTTON",
+              "id": "",
+              "name": null,
+              "role": "combobox"
+            }
+          ],
+          "brokenImages": []
+        }
+      ]
+    },
+    {
+      "title": "admin busca global encontra filtro sem gravar dados",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": []
+    },
+    {
+      "title": "admin agenda alterna filtros sem gravar",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": []
+    },
+    {
+      "title": "admin conferência de dados faz leitura local",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": []
+    },
+    {
+      "title": "admin navegação móvel fecha menu ao selecionar página",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": []
+    },
+    {
+      "title": "admin indicador mensal exclui sessões de anos anteriores",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": []
+    },
+    {
+      "title": "admin sessão nova identifica explicitamente dados de demonstração",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": []
+    },
+    {
+      "title": "admin indicador mensal exclui sessões de anos anteriores",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": []
+    },
+    {
+      "title": "admin sessão nova identifica explicitamente dados de demonstração",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": []
+    }
+  ]
+}

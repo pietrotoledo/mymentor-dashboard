@@ -1,5 +1,9 @@
 # Crescimento de Verdade - Mentoria e Consultoria
 
+Auditoria com Playwright: [mapa de páginas, problemas e evidências](docs/AUDITORIA-SITE.md). Executar: `npm run test:e2e`; abrir relatório: `npm run test:e2e:report`.
+
+Complemento: [auditoria do painel administrativo](docs/AUDITORIA-ADMIN.md). Os testes administrativos exigem uma sessão privada e são pulados sem ela.
+
 tenho um negocio de mentoria, monta pra mim um SISTEMA que me ajuda a a atender, gerenciar e entregar para os meus clientes, monta pra mim o frontend, esse sistema é pra gerenciar minha agenda, cadastrar meus clientes, gerar relatórios.
 
 This project was built with [Lovable](https://lovable.dev).

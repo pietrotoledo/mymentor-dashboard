@@ -1,0 +1,804 @@
+[
+  {
+    "project": "desktop",
+    "route": "/",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/",
+    "title": "Crescimento de Verdade — Mentoria e consultoria para crescer com estratégia",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Cresça com estratégia.Viva com propósito."
+      },
+      {
+        "level": "H2",
+        "text": "Experiência para decisões que não podem depender de tentativa e erro."
+      },
+      {
+        "level": "H3",
+        "text": "Pequenos negócios em crescimento"
+      },
+      {
+        "level": "H3",
+        "text": "Quem vai abrir o primeiro negócio"
+      },
+      {
+        "level": "H3",
+        "text": "Pessoas em transição"
+      },
+      {
+        "level": "H2",
+        "text": "A empresa precisa dar lucro. A vida precisa ter sentido."
+      },
+      {
+        "level": "H3",
+        "text": "Para o seu CNPJ crescer com direção"
+      },
+      {
+        "level": "H3",
+        "text": "Para o seu CPF avançar com propósito"
+      },
+      {
+        "level": "H2",
+        "text": "Bruno Toledo.Empresário por experiência, mentor por propósito."
+      },
+      {
+        "level": "H2",
+        "text": "Prosperidade sem perder o que realmente importa."
+      },
+      {
+        "level": "H2",
+        "text": "Da dúvida à decisão. Da decisão ao resultado."
+      },
+      {
+        "level": "H3",
+        "text": "Diagnóstico"
+      },
+      {
+        "level": "H3",
+        "text": "Perfil"
+      },
+      {
+        "level": "H3",
+        "text": "Estratégia"
+      },
+      {
+        "level": "H3",
+        "text": "Acompanhamento"
+      },
+      {
+        "level": "H2",
+        "text": "Você não precisa descobrir tudo sozinho."
+      },
+      {
+        "level": "H2",
+        "text": "Atendimento presencial e remoto."
+      },
+      {
+        "level": "H3",
+        "text": "Unidade Manaíra"
+      },
+      {
+        "level": "H3",
+        "text": "Unidade Cidade do Automóvel"
+      }
+    ],
+    "links": [
+      {
+        "text": "Crescimentode Verdade",
+        "href": "#inicio",
+        "visible": true
+      },
+      {
+        "text": "Para quem",
+        "href": "#para-quem",
+        "visible": true
+      },
+      {
+        "text": "Soluções",
+        "href": "#solucoes",
+        "visible": true
+      },
+      {
+        "text": "Biografia",
+        "href": "#biografia",
+        "visible": true
+      },
+      {
+        "text": "Método",
+        "href": "#metodo",
+        "visible": true
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": true
+      },
+      {
+        "text": "Acessar sistema",
+        "href": "/acesso",
+        "visible": true
+      },
+      {
+        "text": "Falar com Bruno",
+        "href": "#contato",
+        "visible": true
+      },
+      {
+        "text": "Para quem",
+        "href": "#para-quem",
+        "visible": false
+      },
+      {
+        "text": "Soluções",
+        "href": "#solucoes",
+        "visible": false
+      },
+      {
+        "text": "Biografia",
+        "href": "#biografia",
+        "visible": false
+      },
+      {
+        "text": "Método",
+        "href": "#metodo",
+        "visible": false
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": false
+      },
+      {
+        "text": "Acessar sistema",
+        "href": "/acesso",
+        "visible": false
+      },
+      {
+        "text": "Quero conversar",
+        "href": "#contato",
+        "visible": true
+      },
+      {
+        "text": "Conheça o método ↓",
+        "href": "#solucoes",
+        "visible": true
+      },
+      {
+        "text": "Conheça minha trajetória",
+        "href": "#biografia",
+        "visible": true
+      },
+      {
+        "text": "Agendar uma conversa",
+        "href": "https://wa.me/5561991649279?text=Ol%C3%A1%2C%20Bruno.%20Quero%20agendar%20uma%20conversa%20sobre%20meu%20pr%C3%B3ximo%20passo.",
+        "visible": true
+      },
+      {
+        "text": "Ver no mapa",
+        "href": "https://www.google.com/maps/search/?api=1&query=Av.%20Ing%C3%A1%2C%20878%2C%20Mana%C3%ADra%2C%20Jo%C3%A3o%20Pessoa%20PB%2058038-251",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5583987332441?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa.",
+        "visible": true
+      },
+      {
+        "text": "Ver no mapa",
+        "href": "https://www.google.com/maps/search/?api=1&query=SCIA%2012%20Conjunto%201%20Lote%206%20Galp%C3%A3o%207%2C%20Bras%C3%ADlia%20DF%2071250-135",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5561991649279?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa.",
+        "visible": true
+      },
+      {
+        "text": "Crescimentode Verdade",
+        "href": "#inicio",
+        "visible": true
+      },
+      {
+        "text": "Instagram",
+        "href": "https://instagram.com/crescimentodeverdade",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5561991649279",
+        "visible": true
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento\nde Verdade\nPara quem\nSoluções\nBiografia\nMétodo\nContato\nAcessar sistema\nFalar com Bruno\n\nMentoria pessoal e consultoria empresarial\n\nCresça com estratégia.\nViva com propósito.\n\nExperiência prática de quem empreende há mais de duas décadas para ajudar você a tomar decisões mais assertivas, proteger seu tempo e construir resultados que façam sentido para a sua vida.\n\nQuero conversar\nConheça o método\n↓\n“Não existe CNPJ saudável quando o CPF de quem decide está adoecido.”\n\nBruno Toledo. empresário há mais de 2 décadas e criador do método Crescimento de Verdade.\n\nConheça minha trajetória\n\nPara quem é\n\nExperiência para decisões que não podem depender de tentativa e erro.\n\nPara quem quer abrir o primeiro negócio ou organizar uma pequena empresa, com clareza, método e a experiência de quem já percorreu esse caminho.\n\nPequenos negócios em crescimento\n\nPara quem tem uma banca, um lava-jato ou outro pequeno negócio e quer organizar a gestão, encontrar gargalos e crescer de forma sustentável.\n\nQuem vai abrir o primeiro negócio\n\nJovens adultos e profissionais que querem empreender com orientação para planejar o negócio e tomar as primeiras decisões.\n\nPessoas em transição\n\nPara quem tem uma boa carreira, mas perdeu o sentido, deseja uma nova direção ou precisa decidir com mais segurança.\n\nDuas frentes, uma visão\n\nA empresa precisa dar lucro. A vida precisa ter sentido.\n\nO trabalho começa pelo diagnóstico do momento atual e avança com um plano realista, acompanhamento próximo e ferramentas adequadas ao perfil de cada pessoa ou negócio.\n\nConsultoria empresarial\n\nPara o seu CNPJ crescer com direção\nDiagnóstico estratégico e financeiro\nPlanejamento, posicionamento e captação de clientes\nGestão, processos, liderança e rentabilidade\nExpansão, novas unidades e avaliação de oportunidades\n\nMentoria pessoal\n\nPara o seu CPF avançar com propósito\nClareza para transições de carreira e novos negócios\nMapeamento comportamental e DISC\nDecisões alinhadas a valores, família e futuro\nAcompanhamento para transformar intenção em movimento\n\nBiografia\n\nBruno Toledo.\nEmpresário por experiência, mentor por propósito.\n\nAntes de orientar decisões, Bruno viveu muitas delas: começou a trabalhar ainda criança, foi professor de Biologia, conquistou estabilidade no serviço público e escolheu deixá-la para construir uma nova história.\n\nMorou quatro anos nos Estados Unidos, onde passou por diferentes funções até chegar à gestão empresarial. A experiência internacional continuou na Europa e, de volta ao Brasil, transformou aprendizado em ação: participou da criação e condução de empresas nos setores de logística, transporte e armazenagem, com atuação nacional.\n\nSão mais de 2 décadas empreendendo, estudando mercados, tecnologia, gestão e comportamento. Com formação complementar em administração pela FGV, além de cursos, imersões e experiências em consultoria, Bruno reúne conhecimento técnico e a vivência de quem também enfrentou crises, perdas, mudanças de rota e recomeços.\n\nHoje, usa essa bagagem para ajudar pessoas a ganhar tempo, evitar erros previsíveis e construir empresas que financiem seus sonhos, sem abandonar aquilo que sustenta uma vida inteira: fé, família, caráter e propósito.\n\nFé\nFamília\nEstratégia\nResultado\n\nValores que orientam\n\nProsperidade sem perder o que realmente importa.\n\nA Crescimento de Verdade parte de valores cristãos e acredita na empresa como instrumento de transformação: para gerar trabalho, servir pessoas, fortalecer famílias e realizar sonhos.\n\nFé e estratégia não ocupam lados opostos. Princípios como responsabilidade, prudência, serviço e boa administração ajudam a tomar decisões melhores no cotidiano e a atravessar as armadilhas do crescimento sem perder a essência.\n\nEscuta, proximidade e estratégia para orientar cada próximo passo.\n\nComo funciona\n\nDa dúvida à decisão. Da decisão ao resultado.\n01\nDiagnóstico\n\nEntender a realidade da pessoa e do negócio, sem respostas prontas ou maquiagem.\n\n02\nPerfil\n\nMapear comportamento, forças, riscos e a forma mais adequada de conduzir o processo.\n\n03\nEstratégia\n\nDefinir prioridades, agenda, metas e um caminho executável para o próximo nível.\n\n04\nAcompanhamento\n\nMedir, ajustar a rota e sustentar as decisões até que o resultado se torne consistente.\n\nSeu próximo capítulo\n\nVocê não precisa descobrir tudo sozinho.\n\nUma conversa pode revelar o ponto que está travando sua empresa, sua carreira ou sua próxima decisão.\n\nAgendar uma conversa\n\nOnde estamos\n\nAtendimento presencial e remoto.\n\nJoão Pessoa — PB\n\nUnidade Manaíra\nAv. Ingá, 878\nManaíra, João Pessoa — PB\nCEP 58038-251\n\n(83) 98733-2441\n\nVer no mapa\nWhatsApp\n\nBrasília — DF\n\nUnidade Cidade do Automóvel\nSCIA 12, Conjunto 1, Lote 6, Galpão 7\nCidade do Automóvel, Brasília — DF\nCEP 71250-135\n\n(61) 99164-9279\n\nVer no mapa\nWhatsApp\nCrescimento\nde Verdade\n\nMentoria pessoal e consultoria empresarial\ncom propósito, estratégia e resultado.\n\nInstagram\nWhatsApp\n\n© 2026 Bruno Toledo. Todos os direitos reservados.\n\nContato"
+  },
+  {
+    "project": "desktop",
+    "route": "/acesso",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/acesso",
+    "title": "Acesso | Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Acessar a gestão"
+      },
+      {
+        "level": "H2",
+        "text": "Entrar na minha área"
+      }
+    ],
+    "links": [
+      {
+        "text": "Crescimentode Verdade",
+        "href": "/",
+        "visible": true
+      },
+      {
+        "text": "Voltar à apresentação",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento\nde Verdade\nAcessar a gestão\n\nOrganize clientes, sessões e o acompanhamento da mentoria.\n\nACESSO DO ADMINISTRADOR\n\nEntrar na minha área\n\nAgenda, clientes, CRM e relatórios em um só lugar — de qualquer aparelho.\n\nE-MAIL\nSENHA\nEsqueci minha senha\nENTRAR NO SISTEMA\nOU\nEntrar com Google\nContinue with Lovable\n\nAinda não tem acesso? Criar conta\n\nVoltar à apresentação"
+  },
+  {
+    "project": "desktop",
+    "route": "/reset-password",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/reset-password",
+    "title": "Definir nova senha — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Este link não é mais válido"
+      }
+    ],
+    "links": [
+      {
+        "text": "Voltar para o início",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "CRESCIMENTO DE VERDADE\nEste link não é mais válido\n\nEle pode ter expirado ou já foi usado. Volte para a página inicial e use “Esqueci minha senha” para receber um link novo.\n\nVOLTAR PARA O INÍCIO"
+  },
+  {
+    "project": "desktop",
+    "route": "/teste-disc/token-invalido-auditoria",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/teste-disc/token-invalido-auditoria",
+    "title": "Teste de Perfil Comportamental DISC — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Perfil Comportamental DISC"
+      }
+    ],
+    "links": [],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "CRESCIMENTO DE VERDADE\n\nPerfil Comportamental DISC\n\nEste link não é válido. Peça um novo link ao seu mentor."
+  },
+  {
+    "project": "desktop",
+    "route": "/plano-disc/token-invalido-auditoria",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/plano-disc/token-invalido-auditoria",
+    "title": "Seu plano de ação DISC — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Seu plano de ação DISC"
+      }
+    ],
+    "links": [],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento de Verdade\n\nSeu plano de ação DISC\n\nEste acesso está indisponível, expirou ou foi revogado. Peça um novo link ao seu mentor."
+  },
+  {
+    "project": "desktop",
+    "route": "/pagina-inexistente-auditoria",
+    "status": 404,
+    "pageErrors": [],
+    "failedResponses": [
+      {
+        "url": "https://www.crescimentodeverdade.com.br/pagina-inexistente-auditoria",
+        "status": 404
+      }
+    ],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/pagina-inexistente-auditoria",
+    "title": "Crescimento de Verdade — Gestão de mentorias",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "404"
+      },
+      {
+        "level": "H2",
+        "text": "Page not found"
+      }
+    ],
+    "links": [
+      {
+        "text": "Go home",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 1440,
+      "width": 1440
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "404\nPage not found\n\nThe page you're looking for doesn't exist or has been moved.\n\nGo home"
+  },
+  {
+    "project": "mobile",
+    "route": "/",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/",
+    "title": "Crescimento de Verdade — Mentoria e consultoria para crescer com estratégia",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Cresça com estratégia.Viva com propósito."
+      },
+      {
+        "level": "H2",
+        "text": "Experiência para decisões que não podem depender de tentativa e erro."
+      },
+      {
+        "level": "H3",
+        "text": "Pequenos negócios em crescimento"
+      },
+      {
+        "level": "H3",
+        "text": "Quem vai abrir o primeiro negócio"
+      },
+      {
+        "level": "H3",
+        "text": "Pessoas em transição"
+      },
+      {
+        "level": "H2",
+        "text": "A empresa precisa dar lucro. A vida precisa ter sentido."
+      },
+      {
+        "level": "H3",
+        "text": "Para o seu CNPJ crescer com direção"
+      },
+      {
+        "level": "H3",
+        "text": "Para o seu CPF avançar com propósito"
+      },
+      {
+        "level": "H2",
+        "text": "Bruno Toledo.Empresário por experiência, mentor por propósito."
+      },
+      {
+        "level": "H2",
+        "text": "Prosperidade sem perder o que realmente importa."
+      },
+      {
+        "level": "H2",
+        "text": "Da dúvida à decisão. Da decisão ao resultado."
+      },
+      {
+        "level": "H3",
+        "text": "Diagnóstico"
+      },
+      {
+        "level": "H3",
+        "text": "Perfil"
+      },
+      {
+        "level": "H3",
+        "text": "Estratégia"
+      },
+      {
+        "level": "H3",
+        "text": "Acompanhamento"
+      },
+      {
+        "level": "H2",
+        "text": "Você não precisa descobrir tudo sozinho."
+      },
+      {
+        "level": "H2",
+        "text": "Atendimento presencial e remoto."
+      },
+      {
+        "level": "H3",
+        "text": "Unidade Manaíra"
+      },
+      {
+        "level": "H3",
+        "text": "Unidade Cidade do Automóvel"
+      }
+    ],
+    "links": [
+      {
+        "text": "Crescimentode Verdade",
+        "href": "#inicio",
+        "visible": true
+      },
+      {
+        "text": "Para quem",
+        "href": "#para-quem",
+        "visible": false
+      },
+      {
+        "text": "Soluções",
+        "href": "#solucoes",
+        "visible": false
+      },
+      {
+        "text": "Biografia",
+        "href": "#biografia",
+        "visible": false
+      },
+      {
+        "text": "Método",
+        "href": "#metodo",
+        "visible": false
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": false
+      },
+      {
+        "text": "Acessar sistema",
+        "href": "/acesso",
+        "visible": false
+      },
+      {
+        "text": "Falar com Bruno",
+        "href": "#contato",
+        "visible": false
+      },
+      {
+        "text": "Para quem",
+        "href": "#para-quem",
+        "visible": true
+      },
+      {
+        "text": "Soluções",
+        "href": "#solucoes",
+        "visible": true
+      },
+      {
+        "text": "Biografia",
+        "href": "#biografia",
+        "visible": true
+      },
+      {
+        "text": "Método",
+        "href": "#metodo",
+        "visible": true
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": true
+      },
+      {
+        "text": "Acessar sistema",
+        "href": "/acesso",
+        "visible": true
+      },
+      {
+        "text": "Quero conversar",
+        "href": "#contato",
+        "visible": true
+      },
+      {
+        "text": "Conheça o método ↓",
+        "href": "#solucoes",
+        "visible": true
+      },
+      {
+        "text": "Conheça minha trajetória",
+        "href": "#biografia",
+        "visible": true
+      },
+      {
+        "text": "Agendar uma conversa",
+        "href": "https://wa.me/5561991649279?text=Ol%C3%A1%2C%20Bruno.%20Quero%20agendar%20uma%20conversa%20sobre%20meu%20pr%C3%B3ximo%20passo.",
+        "visible": true
+      },
+      {
+        "text": "Ver no mapa",
+        "href": "https://www.google.com/maps/search/?api=1&query=Av.%20Ing%C3%A1%2C%20878%2C%20Mana%C3%ADra%2C%20Jo%C3%A3o%20Pessoa%20PB%2058038-251",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5583987332441?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa.",
+        "visible": true
+      },
+      {
+        "text": "Ver no mapa",
+        "href": "https://www.google.com/maps/search/?api=1&query=SCIA%2012%20Conjunto%201%20Lote%206%20Galp%C3%A3o%207%2C%20Bras%C3%ADlia%20DF%2071250-135",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5561991649279?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa.",
+        "visible": true
+      },
+      {
+        "text": "Crescimentode Verdade",
+        "href": "#inicio",
+        "visible": true
+      },
+      {
+        "text": "Instagram",
+        "href": "https://instagram.com/crescimentodeverdade",
+        "visible": true
+      },
+      {
+        "text": "WhatsApp",
+        "href": "https://wa.me/5561991649279",
+        "visible": true
+      },
+      {
+        "text": "Contato",
+        "href": "#contato",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento\nde Verdade\nMenu\n☰\n\nMentoria pessoal e consultoria empresarial\n\nCresça com estratégia.\nViva com propósito.\n\nExperiência prática de quem empreende há mais de duas décadas para ajudar você a tomar decisões mais assertivas, proteger seu tempo e construir resultados que façam sentido para a sua vida.\n\nQuero conversar\nConheça o método\n↓\n“Não existe CNPJ saudável quando o CPF de quem decide está adoecido.”\n\nBruno Toledo. empresário há mais de 2 décadas e criador do método Crescimento de Verdade.\n\nConheça minha trajetória\n\nPara quem é\n\nExperiência para decisões que não podem depender de tentativa e erro.\n\nPara quem quer abrir o primeiro negócio ou organizar uma pequena empresa, com clareza, método e a experiência de quem já percorreu esse caminho.\n\nPequenos negócios em crescimento\n\nPara quem tem uma banca, um lava-jato ou outro pequeno negócio e quer organizar a gestão, encontrar gargalos e crescer de forma sustentável.\n\nQuem vai abrir o primeiro negócio\n\nJovens adultos e profissionais que querem empreender com orientação para planejar o negócio e tomar as primeiras decisões.\n\nPessoas em transição\n\nPara quem tem uma boa carreira, mas perdeu o sentido, deseja uma nova direção ou precisa decidir com mais segurança.\n\nDuas frentes, uma visão\n\nA empresa precisa dar lucro. A vida precisa ter sentido.\n\nO trabalho começa pelo diagnóstico do momento atual e avança com um plano realista, acompanhamento próximo e ferramentas adequadas ao perfil de cada pessoa ou negócio.\n\nConsultoria empresarial\n\nPara o seu CNPJ crescer com direção\nDiagnóstico estratégico e financeiro\nPlanejamento, posicionamento e captação de clientes\nGestão, processos, liderança e rentabilidade\nExpansão, novas unidades e avaliação de oportunidades\n\nMentoria pessoal\n\nPara o seu CPF avançar com propósito\nClareza para transições de carreira e novos negócios\nMapeamento comportamental e DISC\nDecisões alinhadas a valores, família e futuro\nAcompanhamento para transformar intenção em movimento\n\nBiografia\n\nBruno Toledo.\nEmpresário por experiência, mentor por propósito.\n\nAntes de orientar decisões, Bruno viveu muitas delas: começou a trabalhar ainda criança, foi professor de Biologia, conquistou estabilidade no serviço público e escolheu deixá-la para construir uma nova história.\n\nMorou quatro anos nos Estados Unidos, onde passou por diferentes funções até chegar à gestão empresarial. A experiência internacional continuou na Europa e, de volta ao Brasil, transformou aprendizado em ação: participou da criação e condução de empresas nos setores de logística, transporte e armazenagem, com atuação nacional.\n\nSão mais de 2 décadas empreendendo, estudando mercados, tecnologia, gestão e comportamento. Com formação complementar em administração pela FGV, além de cursos, imersões e experiências em consultoria, Bruno reúne conhecimento técnico e a vivência de quem também enfrentou crises, perdas, mudanças de rota e recomeços.\n\nHoje, usa essa bagagem para ajudar pessoas a ganhar tempo, evitar erros previsíveis e construir empresas que financiem seus sonhos, sem abandonar aquilo que sustenta uma vida inteira: fé, família, caráter e propósito.\n\nFé\nFamília\nEstratégia\nResultado\n\nValores que orientam\n\nProsperidade sem perder o que realmente importa.\n\nA Crescimento de Verdade parte de valores cristãos e acredita na empresa como instrumento de transformação: para gerar trabalho, servir pessoas, fortalecer famílias e realizar sonhos.\n\nFé e estratégia não ocupam lados opostos. Princípios como responsabilidade, prudência, serviço e boa administração ajudam a tomar decisões melhores no cotidiano e a atravessar as armadilhas do crescimento sem perder a essência.\n\nEscuta, proximidade e estratégia para orientar cada próximo passo.\n\nComo funciona\n\nDa dúvida à decisão. Da decisão ao resultado.\n01\nDiagnóstico\n\nEntender a realidade da pessoa e do negócio, sem respostas prontas ou maquiagem.\n\n02\nPerfil\n\nMapear comportamento, forças, riscos e a forma mais adequada de conduzir o processo.\n\n03\nEstratégia\n\nDefinir prioridades, agenda, metas e um caminho executável para o próximo nível.\n\n04\nAcompanhamento\n\nMedir, ajustar a rota e sustentar as decisões até que o resultado se torne consistente.\n\nSeu próximo capítulo\n\nVocê não precisa descobrir tudo sozinho.\n\nUma conversa pode revelar o ponto que está travando sua empresa, sua carreira ou sua próxima decisão.\n\nAgendar uma conversa\n\nOnde estamos\n\nAtendimento presencial e remoto.\n\nJoão Pessoa — PB\n\nUnidade Manaíra\nAv. Ingá, 878\nManaíra, João Pessoa — PB\nCEP 58038-251\n\n(83) 98733-2441\n\nVer no mapa\nWhatsApp\n\nBrasília — DF\n\nUnidade Cidade do Automóvel\nSCIA 12, Conjunto 1, Lote 6, Galpão 7\nCidade do Automóvel, Brasília — DF\nCEP 71250-135\n\n(61) 99164-9279\n\nVer no mapa\nWhatsApp\nCrescimento\nde Verdade\n\nMentoria pessoal e consultoria empresarial\ncom propósito, estratégia e resultado.\n\nInstagram\nWhatsApp\n\n© 2026 Bruno Toledo. Todos os direitos reservados.\n\nContato"
+  },
+  {
+    "project": "mobile",
+    "route": "/acesso",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/acesso",
+    "title": "Acesso | Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Acessar a gestão"
+      },
+      {
+        "level": "H2",
+        "text": "Entrar na minha área"
+      }
+    ],
+    "links": [
+      {
+        "text": "Crescimentode Verdade",
+        "href": "/",
+        "visible": true
+      },
+      {
+        "text": "Voltar à apresentação",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento\nde Verdade\nAcessar a gestão\n\nOrganize clientes, sessões e o acompanhamento da mentoria.\n\nACESSO DO ADMINISTRADOR\n\nEntrar na minha área\n\nAgenda, clientes, CRM e relatórios em um só lugar — de qualquer aparelho.\n\nE-MAIL\nSENHA\nEsqueci minha senha\nENTRAR NO SISTEMA\nOU\nEntrar com Google\nContinue with Lovable\n\nAinda não tem acesso? Criar conta\n\nVoltar à apresentação"
+  },
+  {
+    "project": "mobile",
+    "route": "/reset-password",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/reset-password",
+    "title": "Definir nova senha — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Este link não é mais válido"
+      }
+    ],
+    "links": [
+      {
+        "text": "Voltar para o início",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "CRESCIMENTO DE VERDADE\nEste link não é mais válido\n\nEle pode ter expirado ou já foi usado. Volte para a página inicial e use “Esqueci minha senha” para receber um link novo.\n\nVOLTAR PARA O INÍCIO"
+  },
+  {
+    "project": "mobile",
+    "route": "/teste-disc/token-invalido-auditoria",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/teste-disc/token-invalido-auditoria",
+    "title": "Teste de Perfil Comportamental DISC — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Perfil Comportamental DISC"
+      }
+    ],
+    "links": [],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "CRESCIMENTO DE VERDADE\n\nPerfil Comportamental DISC\n\nEste link não é válido. Peça um novo link ao seu mentor."
+  },
+  {
+    "project": "mobile",
+    "route": "/plano-disc/token-invalido-auditoria",
+    "status": 200,
+    "pageErrors": [],
+    "failedResponses": [],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/plano-disc/token-invalido-auditoria",
+    "title": "Seu plano de ação DISC — Crescimento de Verdade",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "Seu plano de ação DISC"
+      }
+    ],
+    "links": [],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "Crescimento de Verdade\n\nSeu plano de ação DISC\n\nEste acesso está indisponível, expirou ou foi revogado. Peça um novo link ao seu mentor."
+  },
+  {
+    "project": "mobile",
+    "route": "/pagina-inexistente-auditoria",
+    "status": 404,
+    "pageErrors": [],
+    "failedResponses": [
+      {
+        "url": "https://www.crescimentodeverdade.com.br/pagina-inexistente-auditoria",
+        "status": 404
+      }
+    ],
+    "failedRequests": [],
+    "url": "https://www.crescimentodeverdade.com.br/pagina-inexistente-auditoria",
+    "title": "Crescimento de Verdade — Gestão de mentorias",
+    "lang": "pt-BR",
+    "headings": [
+      {
+        "level": "H1",
+        "text": "404"
+      },
+      {
+        "level": "H2",
+        "text": "Page not found"
+      }
+    ],
+    "links": [
+      {
+        "text": "Go home",
+        "href": "/",
+        "visible": true
+      }
+    ],
+    "missingAnchors": [],
+    "brokenImages": [],
+    "overflow": {
+      "viewport": 412,
+      "width": 412
+    },
+    "overflowingElements": [],
+    "unnamedControls": [],
+    "bodyText": "404\nPage not found\n\nThe page you're looking for doesn't exist or has been moved.\n\nGo home"
+  }
+]

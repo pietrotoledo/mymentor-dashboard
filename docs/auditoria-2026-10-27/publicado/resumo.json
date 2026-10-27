@@ -1,0 +1,258 @@
+{
+  "stats": {
+    "startTime": "2026-10-27T18:07:59.753Z",
+    "duration": 154998.073,
+    "expected": 33,
+    "skipped": 1,
+    "unexpected": 6,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "mapear /",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 10264
+    },
+    {
+      "title": "mapear /acesso",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 6640
+    },
+    {
+      "title": "mapear /reset-password",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4953
+    },
+    {
+      "title": "mapear /teste-disc/token-invalido-auditoria",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5903
+    },
+    {
+      "title": "mapear /plano-disc/token-invalido-auditoria",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4447
+    },
+    {
+      "title": "mapear /pagina-inexistente-auditoria",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4268
+    },
+    {
+      "title": "acesso anônimo /painel",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4928
+    },
+    {
+      "title": "acesso anônimo /agenda",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5649
+    },
+    {
+      "title": "acesso anônimo /clientes",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5064
+    },
+    {
+      "title": "acesso anônimo /crm",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4650
+    },
+    {
+      "title": "acesso anônimo /disc",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 6072
+    },
+    {
+      "title": "acesso anônimo /metodo",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5115
+    },
+    {
+      "title": "acesso anônimo /relatorios",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4437
+    },
+    {
+      "title": "acesso anônimo /propostas",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 5613
+    },
+    {
+      "title": "acesso anônimo /dados",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4097
+    },
+    {
+      "title": "login: campos obrigatórios, visibilidade de senha e cadastro",
+      "project": "desktop",
+      "status": "passed",
+      "durationMs": 4195
+    },
+    {
+      "title": "CTA Conheça o método aponta para a seção Método",
+      "project": "desktop",
+      "status": "failed",
+      "durationMs": 13475,
+      "screenshot": "falha-desktop-linha-79.png"
+    },
+    {
+      "title": "recuperação inválida oferece caminho direto para solicitar novo link",
+      "project": "desktop",
+      "status": "failed",
+      "durationMs": 16027,
+      "screenshot": "falha-desktop-linha-84.png"
+    },
+    {
+      "title": "404 apresenta mensagem em português",
+      "project": "desktop",
+      "status": "failed",
+      "durationMs": 13765,
+      "screenshot": "falha-desktop-linha-91.png"
+    },
+    {
+      "title": "menu móvel abre, navega e fecha",
+      "project": "desktop",
+      "status": "skipped",
+      "durationMs": 586
+    },
+    {
+      "title": "mapear /",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 13929
+    },
+    {
+      "title": "mapear /acesso",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 5664
+    },
+    {
+      "title": "mapear /reset-password",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 4612
+    },
+    {
+      "title": "mapear /teste-disc/token-invalido-auditoria",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 6056
+    },
+    {
+      "title": "mapear /plano-disc/token-invalido-auditoria",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 4712
+    },
+    {
+      "title": "mapear /pagina-inexistente-auditoria",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 3467
+    },
+    {
+      "title": "acesso anônimo /painel",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 6124
+    },
+    {
+      "title": "acesso anônimo /agenda",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 4979
+    },
+    {
+      "title": "acesso anônimo /clientes",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 5569
+    },
+    {
+      "title": "acesso anônimo /crm",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 6565
+    },
+    {
+      "title": "acesso anônimo /disc",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 6919
+    },
+    {
+      "title": "acesso anônimo /metodo",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 5367
+    },
+    {
+      "title": "acesso anônimo /relatorios",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 6116
+    },
+    {
+      "title": "acesso anônimo /propostas",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 3973
+    },
+    {
+      "title": "acesso anônimo /dados",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 3213
+    },
+    {
+      "title": "login: campos obrigatórios, visibilidade de senha e cadastro",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 3992
+    },
+    {
+      "title": "CTA Conheça o método aponta para a seção Método",
+      "project": "mobile",
+      "status": "failed",
+      "durationMs": 13025,
+      "screenshot": "falha-mobile-linha-79.png"
+    },
+    {
+      "title": "recuperação inválida oferece caminho direto para solicitar novo link",
+      "project": "mobile",
+      "status": "failed",
+      "durationMs": 13926,
+      "screenshot": "falha-mobile-linha-84.png"
+    },
+    {
+      "title": "404 apresenta mensagem em português",
+      "project": "mobile",
+      "status": "failed",
+      "durationMs": 14438,
+      "screenshot": "falha-mobile-linha-91.png"
+    },
+    {
+      "title": "menu móvel abre, navega e fecha",
+      "project": "mobile",
+      "status": "passed",
+      "durationMs": 3581
+    }
+  ]
+}

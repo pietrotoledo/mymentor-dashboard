@@ -1,0 +1,60 @@
+{
+  "stats": {
+    "startTime": "2026-10-27T18:23:04.639Z",
+    "duration": 19529.028000000002,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "admin DISC seleciona cliente e consulta abas sem gerar ou enviar",
+      "project": "desktop",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/disc",
+          "errors": [],
+          "responses": [],
+          "test": "Seleção de cliente e leitura de abas; nenhum envio ou geração"
+        }
+      ]
+    },
+    {
+      "title": "admin CRM oferece nome acessível para ações de cada lead",
+      "project": "desktop",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "unnamedButtons": 10
+        }
+      ]
+    },
+    {
+      "title": "admin DISC seleciona cliente e consulta abas sem gerar ou enviar",
+      "project": "mobile",
+      "status": "passed",
+      "metadata": [
+        {
+          "route": "/disc",
+          "errors": [],
+          "responses": [],
+          "test": "Seleção de cliente e leitura de abas; nenhum envio ou geração"
+        }
+      ]
+    },
+    {
+      "title": "admin CRM oferece nome acessível para ações de cada lead",
+      "project": "mobile",
+      "status": "failed",
+      "metadata": [
+        {
+          "route": "/crm",
+          "unnamedButtons": 10
+        }
+      ]
+    }
+  ]
+}

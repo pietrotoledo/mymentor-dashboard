@@ -1,4 +1,4 @@
-import { GRUPOS, calcularPerfis, type Letra } from "./disc-motor";
+import { GRUPOS, calcularPerfis, type Letra } from "./disc-motor.ts";
 export type FatorDisc = "D" | "I" | "S" | "C";
 
 export interface OpcaoDisc {

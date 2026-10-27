@@ -22,7 +22,9 @@ import {
 } from "@/lib/disc";
 import { gerarTextoDisc } from "@/lib/disc-ia.functions";
 import { listarPlanosDisc, salvarPlanoDisc } from "@/lib/disc-plano.functions";
-import { useMentoria } from "@/lib/mentoria-store";
+import { useMentoria, type Cliente } from "@/lib/mentoria-store";
+import { conviteParaAnalise, mesclarAnalisesDisc } from "@/lib/disc-convites";
+import { useDiscConvites } from "@/lib/use-disc-convites";
 
 export const Route = createFileRoute("/_authenticated/disc")({
   validateSearch: (search: { cliente?: unknown }): { cliente?: string } =>
@@ -64,7 +66,22 @@ function DiscPage() {
   const gerar = useServerFn(gerarTextoDisc);
   const salvarPlano = useServerFn(salvarPlanoDisc);
   const listarPlanos = useServerFn(listarPlanosDisc);
-  const [analises, setAnalises] = useState<AnaliseDisc[]>([]);
+  const [analisesLocais, setAnalises] = useState<AnaliseDisc[]>([]);
+  const [analiseSelecionada, setAnaliseSelecionada] = useState("");
+  const { consulta, criacao } = useDiscConvites();
+  const convites = consulta.data ?? [];
+  const analises = useMemo(() => mesclarAnalisesDisc(analisesLocais, (consulta.data ?? []).flatMap(c => {
+    const analise = conviteParaAnalise(c);
+    return analise ? [analise] : [];
+  })), [analisesLocais, consulta.data]);
+  // A received assessment remains accessible on a new browser even if the
+  // browser-local customer directory does not contain its original client.
+  const clientesDisc: Array<Pick<Cliente, "id" | "nome" | "empresa" | "objetivo" | "telefone" | "email">> = [...clientes];
+  for (const convite of convites) {
+    if (!clientesDisc.some(c => c.id === convite.cliente_id)) clientesDisc.push({
+      id: convite.cliente_id, nome: convite.cliente_nome, telefone: "", email: "", objetivo: "",
+    });
+  }
   const [leitura, setLeitura] = useState("");
   const [gerando, setGerando] = useState<"" | "leitura" | "dossie" | "plano">("");
   const [aba, setAba] = useState("resultado");
@@ -81,12 +98,12 @@ function DiscPage() {
       .catch(() => { /* sem planos na nuvem ainda */ });
   }, [clienteId]);
 
-  const cliente = clientes.find((item) => item.id === clienteId);
+  const cliente = clientesDisc.find((item) => item.id === clienteId);
   const historico = useMemo(
     () => analises.filter((i) => !clienteId || i.clienteId === clienteId).sort((a, b) => Date.parse(b.data) - Date.parse(a.data)),
     [analises, clienteId],
   );
-  const atual = clienteId ? historico[0] : undefined;
+  const atual = clienteId ? historico.find(a => a.id === analiseSelecionada) ?? historico[0] : undefined;
   useEffect(() => { setLeitura(atual?.leituraConsultor ?? ""); }, [atual?.id]);
 
   function gravar(proxima: AnaliseDisc[]) {
@@ -131,10 +148,10 @@ function DiscPage() {
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div>
           <Label htmlFor="cliente-disc">Cliente analisado</Label>
-          <Select value={clienteId} onValueChange={(v) => void navigate({ to: "/disc", search: { cliente: v }, replace: true })}>
+          <Select value={clienteId} onValueChange={(v) => { setAnaliseSelecionada(""); void navigate({ to: "/disc", search: { cliente: v }, replace: true }); }}>
             <SelectTrigger id="cliente-disc" className="mt-2 h-11 bg-card"><SelectValue placeholder="Selecione um cliente" /></SelectTrigger>
             <SelectContent>
-              {clientes.map((i) => <SelectItem key={i.id} value={i.id}>{i.nome}{i.empresa ? ` · ${i.empresa}` : ""}</SelectItem>)}
+              {clientesDisc.map((i) => <SelectItem key={i.id} value={i.id}>{i.nome}{i.empresa ? ` · ${i.empresa}` : ""}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
@@ -146,7 +163,16 @@ function DiscPage() {
         </Card>
       </div>
 
-      <DiscConvites cliente={cliente} analises={analises} onImportar={adicionar} />
+      <DiscConvites cliente={cliente} convites={convites} carregando={consulta.isPending} atualizando={consulta.isFetching}
+        criando={criacao.isPending} erro={consulta.isError} onAtualizar={() => { void consulta.refetch(); }}
+        onCriar={async () => {
+          if (!cliente) throw new Error("Selecione o cliente primeiro.");
+          return criacao.mutateAsync({ clienteId: cliente.id, nome: cliente.nome });
+        }}
+        onAbrir={convite => {
+          setAnaliseSelecionada(convite.id); setAba("resultado");
+          void navigate({ to: "/disc", search: { cliente: convite.cliente_id }, replace: true });
+        }} />
       <ManualDisc key={clienteId} clienteId={clienteId} onSave={adicionar} />
 
       <Tabs value={aba} onValueChange={setAba} className="mt-7">
@@ -219,17 +245,18 @@ function DiscPage() {
           {historico.length === 0 ? (
             <Card className="border-border/70"><CardContent className="p-10 text-center">
               <FileChartColumn className="mx-auto h-8 w-8 text-muted-foreground" />
-              <h2 className="mt-3 font-display text-lg font-semibold">Nenhum resultado ainda</h2>
-              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">Envie o link, aplique o teste aqui ou importe um laudo anterior.</p>
+              <h2 className="mt-3 font-display text-lg font-semibold">{consulta.isPending ? "Consultando resultados…" : consulta.isError ? "Resultados indisponíveis no momento" : "Nenhum resultado ainda"}</h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{consulta.isError ? "Use Atualizar respostas para consultar novamente os testes salvos no sistema." : "Envie o link, aplique o teste aqui ou importe um laudo anterior."}</p>
             </CardContent></Card>
           ) : (
             <div className="space-y-4">
-              {historico.map((a) => (
+              {analiseSelecionada && <Button variant="outline" onClick={() => setAnaliseSelecionada("")}>Ver todo o histórico</Button>}
+              {historico.filter(a => !analiseSelecionada || a.id === analiseSelecionada).map((a) => (
                 <Card key={a.id} className="border-border/70 shadow-[var(--shadow-soft)]"><CardContent className="p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-semibold">Perfil {a.resultado.predominante}/{a.resultado.secundario} {temDistorcao(a.resultado) && <Badge variant="destructive" className="ml-2">Distorção comportamental</Badge>}</p>
-                      <p className="text-xs text-muted-foreground">{new Date(a.data).toLocaleDateString("pt-BR")} · {a.origem || "Teste DISC"}{!clienteId && ` · ${clientes.find((c) => c.id === a.clienteId)?.nome ?? ""}`}</p>
+                      <div className="font-semibold">Perfil {a.resultado.predominante}/{a.resultado.secundario} {temDistorcao(a.resultado) && <Badge variant="destructive" className="ml-2">Distorção comportamental</Badge>}</div>
+                      <p className="text-xs text-muted-foreground">{new Date(a.data).toLocaleDateString("pt-BR")} · {a.origem || "Teste DISC"}{!clienteId && ` · ${clientesDisc.find((c) => c.id === a.clienteId)?.nome ?? ""}`}</p>
                     </div>
                   </div>
                   <div className="mt-4"><DiscGraficos natural={a.resultado.natural} adaptado={a.resultado.adaptado} /></div>
